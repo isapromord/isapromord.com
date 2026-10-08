@@ -957,3 +957,13 @@
 
 
 
+
+## [2026-10-08] - Actualización NAP de Domicilio Real (Santo Domingo) y Blindaje de Privacidad
+
+### 1. Diagnóstico de Privacidad y Estándares de la Industria
+- **Problema:** Se utilizaba una dirección de fantasía ("Torre Empresarial Piantini, Av. Abraham Lincoln"). Al ser ISAPromoRD un estudio de ingeniería digital que opera desde un domicilio residencial (home office), declarar una torre inexistente violaba la autenticidad exigida por Google E-E-A-T, y publicar el número de apartamento privado exponía la intimidad y seguridad física del fundador.
+- **Solución Estándar para Empresas Digitales / Remotas:**
+  - **Capa Pública (Footer / Páginas de Servicios):** Se presenta la zona y sede operativa oficial sin exponer el número de apartamento: *"Santo Domingo, D.N."*, con la aclaración ejecutiva: *"Sede de Operaciones & Desarrollo Digital (Atención técnica y comercial remota nacional • Reuniones presenciales previa cita)"*.
+  - **Capa Técnica (Schema.org JSON-LD & LLMs):** Geocodificación precisa en Santo Domingo (`latitude: 18.4861, longitude: -69.9312`, `postalCode: `, `streetAddress: Santo Domingo`), estableciendo sólida autoridad de entidad local en Santo Domingo sin comprometer la seguridad habitacional.
+  - **Capa Legal:** Actualización del domicilio legal en `/privacidad/index.html` bajo la Ley 172-13.
+  - **Sincronización Transversal:** Reflejado en `index.html`, los 4 Spokes, `llms.txt`, `ROADMAP.md` y repositorios Git.

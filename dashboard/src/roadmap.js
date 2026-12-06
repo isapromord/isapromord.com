@@ -103,10 +103,10 @@ export const DEFAULT_HQ_TASKS = [
     category: "Infraestructura",
     guide: {
       summary: "Alojamiento global con arquitectura JAMstack ultrarrápida (<500ms) y CDN de alta disponibilidad.",
-      details: "Web corporativa en línea en https://isapromord.github.io con certificado SSL automático y respuesta HTTP 200 OK.",
-      link: "https://isapromord.github.io/",
+      details: "Web corporativa en línea en https://isapromord.com con certificado SSL automático y respuesta HTTP 200 OK.",
+      link: "https://isapromord.com/",
       linkLabel: "Visitar Web de ISAPromoRD",
-      copyText: "https://isapromord.github.io/",
+      copyText: "https://isapromord.com/",
       copyLabel: "Copiar Enlace Web"
     }
   },
@@ -139,10 +139,10 @@ export const DEFAULT_HQ_TASKS = [
     category: "Google Search",
     guide: {
       summary: "Sitemap oficial enviado a Googlebot conteniendo las páginas clave e imágenes corporativas.",
-      details: "Dirección enviada: https://isapromord.github.io/sitemap.xml. En proceso de lectura y descubrimiento por Google.",
-      link: "https://isapromord.github.io/sitemap.xml",
+      details: "Dirección enviada: https://isapromord.com/sitemap.xml. En proceso de lectura y descubrimiento por Google.",
+      link: "https://isapromord.com/sitemap.xml",
       linkLabel: "Ver sitemap.xml en Vivo",
-      copyText: "https://isapromord.github.io/sitemap.xml",
+      copyText: "https://isapromord.com/sitemap.xml",
       copyLabel: "Copiar URL Sitemap"
     }
   },
@@ -154,7 +154,7 @@ export const DEFAULT_HQ_TASKS = [
     category: "Google Maps",
     guide: {
       summary: "Ficha oficial de la agencia indispensable para aparecer en el mapa y en las búsquedas locales de República Dominicana.",
-      details: "<b>1. Nombre Comercial:</b> ISAPromoRD - Posicionamiento SEO & Diseño Web<br><b>2. Categoría Principal:</b> Agencia de marketing digital (Secundarias: Diseñador de sitios web, Empresa de software)<br><b>3. Ubicación:</b> Santo Domingo, República Dominicana (Área de servicio: Todo el país)<br><b>4. Teléfono:</b> 829-455-4783<br><b>5. Web:</b> https://isapromord.github.io",
+      details: "<b>1. Nombre Comercial:</b> ISAPromoRD - Posicionamiento SEO & Diseño Web<br><b>2. Categoría Principal:</b> Agencia de marketing digital (Secundarias: Diseñador de sitios web, Empresa de software)<br><b>3. Ubicación:</b> Santo Domingo, República Dominicana (Área de servicio: Todo el país)<br><b>4. Teléfono:</b> 829-455-4783<br><b>5. Web:</b> https://isapromord.com",
       link: "https://google.com/business",
       linkLabel: "Abrir Google Business Profile",
       copyText: "ISAPromoRD es una firma boutique de ingeniería digital y aceleración comercial especializada en posicionamiento orgánico SEO Local en Google Search y conquista del Google Local 3-Pack en Google Maps en Santo Domingo y República Dominicana. Desarrollamos páginas web de ultra-alta velocidad (<0.5s) con arquitectura JAMstack, plataformas CRM a la medida para gestión comercial sin costo por usuario, y agentes de Inteligencia Artificial para atención y ventas 24/7. Ayudamos a empresas inmobiliarias, clínicas, agropecuarias y negocios de servicios a dominar su sector y captar prospectos calificados todos los días.",
@@ -180,7 +180,7 @@ export const DEFAULT_HQ_TASKS = [
     category: "Dominio & Branding",
     guide: {
       summary: "Configurar los 4 registros A de GitHub Pages y el CNAME para apuntar isapromord.com directamente a la plataforma.",
-      details: "<b>Registros A para @:</b><br>185.199.108.153<br>185.199.109.153<br>185.199.110.153<br>185.199.111.153<br><br><b>CNAME para www:</b> isapromord.github.io",
+      details: "Dominio comprado en Porkbun. DNS y hosting en Cloudflare; www redirige a isapromord.com.",
       copyText: "185.199.108.153\n185.199.109.153\n185.199.110.153\n185.199.111.153",
       copyLabel: "Copiar IPs de GitHub Pages"
     }
@@ -735,7 +735,7 @@ export async function checkHqLiveStatus() {
   // 1. Probar archivo de verificación Google
   try {
     const start = performance.now();
-    const resp = await fetch("https://isapromord.github.io/isapromord.com/google3f4f1a1b04896181.html", { cache: "no-store" });
+    const resp = await fetch("https://isapromord.com/google3f4f1a1b04896181.html", { cache: "no-store" });
     const ms = Math.round(performance.now() - start);
     if (resp.ok) {
       if (searchEl) {
@@ -761,7 +761,7 @@ export async function checkHqLiveStatus() {
   // 2. Probar sitemap.xml
   try {
     const start = performance.now();
-    const resp = await fetch("https://isapromord.github.io/isapromord.com/sitemap.xml", { cache: "no-store" });
+    const resp = await fetch("https://isapromord.com/sitemap.xml", { cache: "no-store" });
     const ms = Math.round(performance.now() - start);
     if (resp.ok) {
       if (sitemapEl) {
@@ -787,7 +787,7 @@ export async function checkHqLiveStatus() {
   // 3. Probar llms.txt (GEO Engine)
   try {
     const start = performance.now();
-    const resp = await fetch("https://isapromord.github.io/isapromord.com/llms.txt", { cache: "no-store" });
+    const resp = await fetch("https://isapromord.com/llms.txt", { cache: "no-store" });
     const ms = Math.round(performance.now() - start);
     if (resp.ok) {
       if (aiEl) {

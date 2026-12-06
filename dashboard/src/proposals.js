@@ -845,7 +845,7 @@ export const INITIAL_PROPOSALS = [
     createdAt: "2026-10-20T12:00:00.000Z",
     onetime: 30000,
     monthly: 2000,
-    url: "https://isapromord.github.io/isapromord.com/propuesta/?id=prop-1792536147246&cliente=Kendy%20Sastre%20Atelier&cat=Saster%C3%ADa%20%26%20Alta%20Costura&setup=30000&monthly=2000&plan=none&mode=alacarte&svc=landing-page%2Cweb-maintenance%3A2000%2Cgoogle-maps-pack%3A5000",
+    url: "https://isapromord.com/propuesta/?id=prop-1792536147246&cliente=Kendy%20Sastre%20Atelier&cat=Saster%C3%ADa%20%26%20Alta%20Costura&setup=30000&monthly=2000&plan=none&mode=alacarte&svc=landing-page%2Cweb-maintenance%3A2000%2Cgoogle-maps-pack%3A5000",
     basePackageKey: "pack-none",
     packageTitle: "A la Carta",
     deliverablesCount: 3

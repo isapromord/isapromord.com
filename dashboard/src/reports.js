@@ -34,7 +34,7 @@ ${client.notes || 'Plataforma funcionando sin incidencias.'}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Ingeniería Web & Posicionamiento en República Dominicana
-ISAPromoRD — https://isapromord.github.io`;
+ISAPromoRD — https://isapromord.com`;
 
   const reportText = document.getElementById("reportText");
   if (reportText) reportText.value = text;
@@ -195,10 +195,7 @@ export function generateBillingNoticeMessage() {
   const receiptId = `REC-${now.getFullYear()}${(now.getMonth()+1).toString().padStart(2,'0')}${now.getDate().toString().padStart(2,'0')}-${(client.id || 'CLI').replace(/\D/g,'').slice(-3) || '101'}`;
 
   // Base receipt link construction
-  const isProd = typeof window !== 'undefined' && window.location.origin.includes('github.io');
-  const receiptBase = isProd 
-    ? 'https://isapromord.github.io/isapromord.com/recibo/' 
-    : (typeof window !== 'undefined' ? `${window.location.origin}/recibo/` : 'https://isapromord.github.io/recibo/');
+  const receiptBase = 'https://isapromord.com/recibo/';
 
   let text = "";
 
@@ -208,7 +205,7 @@ export function generateBillingNoticeMessage() {
 `🔔 *AVISO PREVENTIVO DE RENOVACIÓN | ISAPromoRD*
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏢 *Cliente:* ${client.name}
-🌐 *Plataforma:* ${client.liveUrl || 'https://isapromord.github.io'}
+🌐 *Plataforma:* ${client.liveUrl || 'https://isapromord.com'}
 📋 *Concepto:* Renovación de Mantenimiento Web, Hosting Cloud Anycast, Monitoreo 24/7 & Soporte Técnico Continuo
 📅 *Ciclo:* ${currentMonthStr}
 💰 *Monto a Liquidar:* ${amount}
@@ -227,7 +224,7 @@ Dirección de Infraestructura & Operaciones`;
 `🧾 *ESTADO DE CUENTA — DÍA DE CORTE | ISAPromoRD*
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏢 *Cliente:* ${client.name}
-🌐 *Plataforma:* ${client.liveUrl || 'https://isapromord.github.io'}
+🌐 *Plataforma:* ${client.liveUrl || 'https://isapromord.com'}
 📋 *Concepto:* Retainer Mensual — Mantenimiento Web, Hosting Cloud Anycast, Monitoreo 24/7 & Soporte
 📅 *Período Activo:* ${currentMonthStr}
 💰 *Monto a Facturar:* ${amount}
@@ -247,7 +244,7 @@ Dirección de Infraestructura & Operaciones`;
 `⚠️ *RECORDATORIO DE VENCIMIENTO (PERÍODO DE GRACIA) | ISAPromoRD*
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏢 *Cliente:* ${client.name}
-🌐 *Plataforma:* ${client.liveUrl || 'https://isapromord.github.io'}
+🌐 *Plataforma:* ${client.liveUrl || 'https://isapromord.com'}
 📋 *Concepto:* Cuota Mensual de Mantenimiento & Hosting Web Anycast
 📅 *Período en Mora:* ${currentMonthStr}
 💰 *Monto Pendiente:* ${amount}
@@ -285,7 +282,7 @@ Dirección de Proyectos & Desarrollo`;
 `🏁 *LIQUIDACIÓN FINAL 50% — ENTREGA DE PROYECTO | ISAPromoRD*
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🏢 *Cliente:* ${client.name}
-🌐 *Plataforma Finalizada:* ${client.liveUrl || 'https://isapromord.github.io'}
+🌐 *Plataforma Finalizada:* ${client.liveUrl || 'https://isapromord.com'}
 📋 *Concepto:* Liquidación del 50% Completivo — Traspaso Formal de Credenciales, Puesta en Producción & Cierre de Setup
 💰 *Monto a Liquidar (50% Final):* ${amount}
 ✨ *Estado:* Proyecto completado, verificado y aprobado.
@@ -344,10 +341,7 @@ export function openNoticeReceiptDirect() {
   const dateStr = now.toLocaleDateString('es-DO', { year: 'numeric', month: 'long', day: 'numeric' });
   const receiptId = `REC-${now.getFullYear()}${(now.getMonth()+1).toString().padStart(2,'0')}${now.getDate().toString().padStart(2,'0')}-${(client.id || 'CLI').replace(/\D/g,'').slice(-3) || '101'}`;
 
-  const isProd = typeof window !== 'undefined' && window.location.origin.includes('github.io');
-  const receiptBase = isProd 
-    ? 'https://isapromord.github.io/isapromord.com/recibo/' 
-    : (typeof window !== 'undefined' ? `${window.location.origin}/recibo/` : '../recibo/');
+  const receiptBase = 'https://isapromord.com/recibo/';
 
   const params = new URLSearchParams({
     id: receiptId,

@@ -1,0 +1,14 @@
+// Copia a dist/ solo lo que debe ser público. Una página nueva se agrega a esta lista.
+import { cpSync, rmSync } from 'node:fs';
+
+const PUBLIC = [
+  'index.html', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt',
+  '883bbae592e64215848481a83fe8ca6d.txt', 'google3f4f1a1b04896181.html',
+  'assets', 'automatizacion-whatsapp-ia', 'casos-de-exito', 'contrato', 'crm-a-medida',
+  'dashboard', 'diseno-web-santo-domingo', 'guia-diseno-web-google-maps-rd',
+  'posicionamiento-google-maps', 'privacidad', 'propuesta', 'propuestas', 'recibo', 'terminos',
+];
+
+rmSync('dist', { recursive: true, force: true });
+for (const path of PUBLIC) cpSync(path, `dist/${path}`, { recursive: true });
+cpSync('hosting', 'dist', { recursive: true });

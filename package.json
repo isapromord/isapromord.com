@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node build-site.mjs",
     "test": "node scratch/test_suite.js",
     "build:css": "tailwindcss -c tailwind/home.config.cjs -i tailwind/input.css -o assets/css/home.css --minify && tailwindcss -c tailwind/services.config.cjs -i tailwind/input.css -o assets/css/services.css --minify && tailwindcss -c tailwind/legal.config.cjs -i tailwind/input.css -o assets/css/legal.css --minify"
   },

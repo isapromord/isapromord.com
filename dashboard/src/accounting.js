@@ -346,10 +346,7 @@ export function openTransactionReceipt(txId) {
   const setupTotal = (receiptType === 'anticipo' || receiptType === 'completivo') ? (amount * 2) : amount;
   const numId = tx.receiptNumber || `REC-${(tx.date || '').replace(/\D/g, '')}-${(tx.id || '').replace(/\D/g, '').slice(-4) || '001'}`;
 
-  const isProd = typeof window !== 'undefined' && window.location.origin.includes('github.io');
-  const receiptBase = isProd 
-    ? 'https://isapromord.github.io/isapromord.com/recibo/' 
-    : (typeof window !== 'undefined' ? `${window.location.origin}/recibo/` : '../recibo/');
+  const receiptBase = 'https://isapromord.com/recibo/';
 
   const params = new URLSearchParams({
     id: numId,

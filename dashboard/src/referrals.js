@@ -30,12 +30,9 @@ const canonicalSlug = slug => LEGACY_SLUG_ALIASES[slug] || slug;
 let currentSelectedSnippetPartner = null;
 let currentSnippetFormat = 'react';
 
-// Página pública donde caen los enlaces de referido (el sitio vive en /isapromord.com/ dentro de GitHub Pages)
+// Página pública donde caen los enlaces de referido
 function referralLink(slug) {
-  const base = window.location.origin.includes('github.io')
-    ? 'https://isapromord.github.io/isapromord.com/'
-    : `${window.location.origin}/`;
-  return `${base}?ref=${encodeURIComponent(slug)}`;
+  return `https://isapromord.com/?ref=${encodeURIComponent(slug)}`;
 }
 
 async function cloudHeaders(extra = {}) {
@@ -190,7 +187,7 @@ export function renderReferralsView() {
     if (referralClicks.length === 0) {
       feed.innerHTML = `
         <div class="text-center py-8 text-slate-400 text-xs">
-          Aún no hay clics registrados en vivo. Prueba abrir el enlace <code>https://isapromord.github.io/isapromord.com/?ref=pasionpecuariard</code> en una ventana para ver el registro aquí.
+          Aún no hay clics registrados en vivo. Prueba abrir el enlace <code>https://isapromord.com/?ref=pasionpecuariard</code> en una ventana para ver el registro aquí.
         </div>
       `;
     } else {

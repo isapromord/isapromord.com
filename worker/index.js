@@ -27,4 +27,15 @@ export default {
     headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
     return new Response(file.slice(start, end + 1), { status: 206, headers });
   },
+  // Visita diaria (ver "triggers" en wrangler.jsonc): Supabase gratis pausa los
+  // proyectos sin uso. Es una lectura de una propuesta que no existe; no guarda nada.
+  async scheduled(_event, env) {
+    const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/public_get_proposal`, {
+      method: 'POST',
+      headers: { apikey: env.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_id: 'visita-diaria' }),
+    });
+    if (!res.ok) throw new Error(`Supabase respondió ${res.status}`);
+    console.log('Supabase activo');
+  },
 };

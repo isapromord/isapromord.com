@@ -3,6 +3,13 @@
   "name": "isapromord",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  "triggers": { "crons": ["0 13 * * *"] },
+  "observability": { "enabled": true },
+  // Clave pública (anon), la misma que ya usan las páginas
+  "vars": {
+    "SUPABASE_URL": "https://gaorbufugmltlrssfgzc.supabase.co",
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdhb3JidWZ1Z21sdGxyc3NmZ3pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NjI4NzIsImV4cCI6MjEwOTAzODg3Mn0.855iRr4G1QKem2_y16kujtnQSd5cWYm1vh3OHGer0XQ"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

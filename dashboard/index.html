@@ -984,7 +984,7 @@
             <input 
               type="email" 
               id="authEmailInput" 
-              placeholder="admin@isapromord.com" 
+              placeholder="tu correo" 
               autocomplete="email"
               class="w-full text-xs py-2 px-3 rounded-lg border border-[#222f46] focus:outline-none focus:ring-1 focus:ring-cyan-500 bg-[#0a0e17] text-white"
             />
@@ -1009,7 +1009,14 @@
             Iniciar Sesión
           </button>
 
-          <div class="text-center pt-1">
+          <div class="text-center pt-1 space-y-2">
+            <button 
+              type="button" 
+              onclick="handleForgotPassword()" 
+              class="block mx-auto text-xs text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors"
+            >
+              ¿Olvidaste tu contraseña?
+            </button>
             <button 
               type="button" 
               onclick="handleMagicLinkLogin()" 
@@ -1020,6 +1027,28 @@
           </div>
         </form>
       </div>
+
+      <!-- CONTRASEÑA NUEVA (al volver del enlace del correo) -->
+      <form id="authNewPasswordForm" onsubmit="handleNewPassword(event)" class="hidden space-y-3 text-left">
+        <label for="authNewPasswordInput" class="block text-sm font-semibold text-white">Crea tu contraseña nueva</label>
+        <input 
+          type="password" 
+          id="authNewPasswordInput" 
+          required 
+          minlength="8" 
+          autocomplete="new-password"
+          placeholder="Mínimo 8 caracteres"
+          class="w-full text-sm py-2 px-3 rounded-lg border border-[#222f46] focus:outline-none focus:ring-1 focus:ring-cyan-500 bg-[#0a0e17] text-white"
+        />
+        <p id="authNewPasswordError" role="alert" class="text-rose-400 text-xs font-semibold hidden"></p>
+        <button 
+          type="submit" 
+          id="authNewPasswordBtn"
+          class="w-full py-2.5 px-4 bg-gradient-to-r from-[#00d2ff] to-[#0284c7] hover:from-[#38bdf8] hover:to-[#0369a1] text-slate-950 font-bold rounded-lg transition-all text-xs uppercase tracking-wider"
+        >
+          Guardar y entrar
+        </button>
+      </form>
 
       <!-- PIE DEL MODAL -->
       <div class="mt-5 pt-4 border-t border-[#222f46] space-y-2">
@@ -4517,7 +4546,7 @@
   <!-- ========================================================
        ARQUITECTURA MODULAR ES MODULES (V2.0 HIGH PERFORMANCE)
        ======================================================== -->
-  <script type="module" src="./src/main.js?v=2.5.4"></script>
+  <script type="module" src="./src/main.js?v=2.5.5"></script>
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 

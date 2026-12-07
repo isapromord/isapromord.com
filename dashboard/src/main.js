@@ -20,7 +20,9 @@ import {
   lockDashboard, 
   handleEmailPasswordLogin,
   handleGoogleLogin,
-  handleMagicLinkLogin
+  handleMagicLinkLogin,
+  handleForgotPassword,
+  handleNewPassword
 } from './auth.js';
 import {
   escapeHtml,
@@ -298,6 +300,8 @@ const windowBridge = {
   handleEmailPasswordLogin,
   handleGoogleLogin,
   handleMagicLinkLogin,
+  handleForgotPassword,
+  handleNewPassword,
 
   // Sync
   manualTriggerCloudSync,

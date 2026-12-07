@@ -11,6 +11,16 @@ import { showToast } from './ui.js';
 let onUnlockedCallback = null;
 let unlocked = false;
 
+// Los enlaces del correo (acceso directo o contraseña nueva) traen la sesión en el "#".
+// Se lee y se borra aquí, antes de que el router del panel cambie la dirección.
+const linkParams = new URLSearchParams(window.location.hash.slice(1));
+const cameFromEmailLink = linkParams.has("access_token") || linkParams.has("error_description");
+if (cameFromEmailLink) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+// Con un enlace de recuperación, el panel no abre hasta guardar la contraseña nueva
+let recoveringPassword = linkParams.get("type") === "recovery" && linkParams.has("access_token");
+
 // Mientras el acceso está bloqueado, el resto de la página no recibe foco ni lectores de pantalla
 function setPageBehindLockInert(isInert) {
   const modal = document.getElementById("authLockModal");
@@ -34,17 +44,29 @@ function showLockModal() {
   if (emailInput) setTimeout(() => emailInput.focus(), 100);
 }
 
-function showAuthError(message) {
-  const errorMsg = document.getElementById("authEmailError");
-  if (errorMsg) {
-    errorMsg.textContent = message;
-    errorMsg.classList.remove("hidden");
+function showAuthMessage(message, isError) {
+  const msg = document.getElementById("authEmailError");
+  if (msg) {
+    msg.textContent = message;
+    msg.classList.remove("hidden");
+    msg.classList.toggle("text-rose-400", isError);
+    msg.classList.toggle("text-emerald-400", !isError);
   }
+}
+
+function showAuthError(message) {
+  showAuthMessage(message, true);
+}
+
+function showNewPasswordForm(show) {
+  document.getElementById("authSectionEmail")?.classList.toggle("hidden", show);
+  document.getElementById("authNewPasswordForm")?.classList.toggle("hidden", !show);
+  if (show) setTimeout(() => document.getElementById("authNewPasswordInput")?.focus(), 150);
 }
 
 // Desbloquea solo si la sesión pertenece a un administrador registrado
 async function unlockIfAdmin(session) {
-  if (unlocked || !session || !session.user) return false;
+  if (unlocked || recoveringPassword || !session || !session.user) return false;
   const sb = getSupabaseClient();
   const { data: isAdmin, error } = await sb.rpc("is_isapromo_admin");
   if (error || isAdmin !== true) {
@@ -77,6 +99,24 @@ export async function initAuth(onUnlocked) {
       });
     }
   });
+
+  if (cameFromEmailLink) {
+    const { error } = linkParams.has("access_token")
+      ? await sb.auth.setSession({
+          access_token: linkParams.get("access_token"),
+          refresh_token: linkParams.get("refresh_token") || ""
+        })
+      : { error: true };
+    if (error) {
+      recoveringPassword = false;
+      showAuthError("Ese enlace ya venció o ya se usó. Pide uno nuevo.");
+      return;
+    }
+    if (recoveringPassword) {
+      showNewPasswordForm(true);
+      return;
+    }
+  }
 
   try {
     const { data: { session } } = await sb.auth.getSession();
@@ -210,6 +250,58 @@ export async function handleMagicLinkLogin() {
   } catch (err) {
     showAuthError("Error al enviar el enlace: " + err.message);
   }
+}
+
+// ==========================================
+// CONTRASEÑA OLVIDADA
+// ==========================================
+export async function handleForgotPassword() {
+  const email = document.getElementById("authEmailInput")?.value.trim();
+  if (!email) {
+    showAuthError("Escribe tu correo arriba y vuelve a tocar el enlace.");
+    return;
+  }
+  const sb = getSupabaseClient();
+  if (!sb || !sb.auth) {
+    showAuthError("No se pudo conectar con el servidor de acceso.");
+    return;
+  }
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  if (error) {
+    showAuthError(error.status === 429
+      ? "Ya pediste varios correos. Espera una hora e inténtalo de nuevo."
+      : "No se pudo enviar el correo. Revisa la dirección e inténtalo de nuevo.");
+  } else {
+    showAuthMessage("Si ese correo tiene acceso, te llegará un enlace para crear una contraseña nueva. Revisa también Spam.", false);
+  }
+}
+
+export async function handleNewPassword(e) {
+  e.preventDefault();
+  const input = document.getElementById("authNewPasswordInput");
+  const errorMsg = document.getElementById("authNewPasswordError");
+  const btn = document.getElementById("authNewPasswordBtn");
+  const sb = getSupabaseClient();
+  errorMsg.classList.add("hidden");
+  btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password: input.value });
+  btn.disabled = false;
+  if (error) {
+    errorMsg.textContent = error.code === "same_password"
+      ? "Esa es tu contraseña actual. Escribe una distinta."
+      : error.code === "weak_password"
+        ? "Esa contraseña es muy fácil. Usa una más larga."
+        : "No se pudo guardar. Pide un enlace nuevo e inténtalo otra vez.";
+    errorMsg.classList.remove("hidden");
+    return;
+  }
+  input.value = "";
+  recoveringPassword = false;
+  showNewPasswordForm(false);
+  const { data: { session } } = await sb.auth.getSession();
+  if (await unlockIfAdmin(session)) showToast("✓ Contraseña nueva guardada", "success");
 }
 
 export function lockDashboard() {

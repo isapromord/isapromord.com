@@ -5,7 +5,8 @@ module.exports = {
     './posicionamiento-google-maps/index.html',
     './automatizacion-whatsapp-ia/index.html',
     './crm-a-medida/index.html',
-    './casos-de-exito/**/*.html'
+    './casos-de-exito/**/*.html',
+    './paginas-web-*/index.html'
   ],
   darkMode: 'class',
   theme: {

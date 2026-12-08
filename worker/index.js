@@ -1,7 +1,11 @@
+import { responderIA } from './ia.js';
+
 // Cloudflare static assets ignore Range requests, which iPhone Safari needs to
-// play video. Only .mp4/.webm reach this code (see run_worker_first in wrangler.jsonc).
+// play video. Only .mp4/.webm and /api/ia-trendyrd reach this code (see run_worker_first in wrangler.jsonc).
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/ia-trendyrd') return responderIA(request, env);
+
     const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') ?? '');
     const asset = await env.ASSETS.fetch(request);
     const headers = new Headers(asset.headers);

@@ -5,6 +5,7 @@
   "compatibility_date": "2026-12-01",
   "triggers": { "crons": ["0 13 * * *"] },
   "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
   // Clave pública (anon), la misma que ya usan las páginas
   "vars": {
     "SUPABASE_URL": "https://gaorbufugmltlrssfgzc.supabase.co",
@@ -14,6 +15,6 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/*.mp4", "/*.webm"]
+    "run_worker_first": ["/*.mp4", "/*.webm", "/api/ia-trendyrd"]
   }
 }

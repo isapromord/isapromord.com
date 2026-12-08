@@ -22,59 +22,52 @@
   <link rel="shortcut icon" href="../assets/favicon.ico" />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="../assets/css/legal.css" />
   <script src="/medicion.js" defer></script>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/portada.css">
+  <link rel="stylesheet" href="../assets/css/services.css">
 </head>
-<body class="bg-[#0b0f17] text-slate-300 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+<body>
 
   <!-- NAVBAR COMPACTO -->
-  <header class="border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../" class="flex items-center gap-2.5">
-        <img src="../assets/logo_stitch.webp" alt="ISAPromoRD" class="h-8 w-auto object-contain" />
-      </a>
-      <a href="../" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-cyan-500/30 text-xs font-bold transition-all flex items-center gap-1.5">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-        <span>Volver al Inicio</span>
-      </a>
-    </div>
-  </header>
+  <header data-purpose="site-navigation-header"><div class="w">
+<a class="logo" href="../" aria-label="ISAPromoRD, inicio"><img src="../assets/logo-420.webp" alt="ISAPromoRD" width="420" height="113"></a>
+<nav class="menu" aria-label="Principal"><a href="../#trabajos">Trabajos</a><a href="../#servicios">Servicios</a><a href="../#paquetes">Paquetes</a><a href="../#faq-tecnico">Preguntas</a></nav>
+<div class="acc"><a class="b b1" data-purpose="nav-whatsapp-cta" aria-label="Escríbenos por WhatsApp" href="https://wa.me/18294554783?text=Hola%20ISAPromoRD%2C%20deseo%20cotizar%20posicionamiento%20en%20Google%20Maps%20y%20p%C3%A1gina%20web%20en%20RD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 20.8l1.3-4.6A9 9 0 1 1 8 19.6z"/><path d="M8.7 8.2c-.6 3 3.9 7.6 7 7l.5-1.9-2.1-1-1 .9c-1.2-.5-2-1.4-2.4-2.4l.9-1-.9-2.1z" fill="currentColor" stroke="none"/></svg><span>Escríbenos</span></a>
+<button class="ham" id="ham" type="button" aria-label="Menú" aria-expanded="false" aria-controls="cajon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+<nav class="cajon hidden" id="cajon" aria-label="Menú"><div class="w" style="display:block;height:auto"><a href="../#trabajos">Trabajos</a><a href="../#servicios">Servicios</a><a href="../#paquetes">Paquetes</a><a href="../#faq-tecnico">Preguntas</a><a href="../casos-de-exito/">Casos de éxito</a><a href="#contacto">Contacto</a></div></nav></header>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex-1 space-y-10">
+  <div class="blanco legal-p"><main class="bg-white text-tinta2 w-full max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex-1 space-y-10">
     
-    <div class="space-y-3 border-b border-slate-800 pb-8">
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-mono font-bold uppercase tracking-wider">
+    <div class="space-y-3 border-b border-raya pb-8">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-cobre border border-raya text-base font-bold">
         Documento Legal Oficial • República Dominicana
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Política de Privacidad</h1>
-      <p class="text-sm sm:text-base text-slate-400 font-mono">Última actualización: Diciembre 2026 • En cumplimiento con la Ley No. 172-13 sobre Protección de Datos Personales.</p>
+      <h1 class="text-3xl sm:text-5xl font-black text-tinta tracking-tight">Política de Privacidad</h1>
+      <p class="text-base sm:text-base text-tinta2">Última actualización: Diciembre 2026 • En cumplimiento con la Ley No. 172-13 sobre Protección de Datos Personales.</p>
     </div>
 
     <!-- SECCIONES -->
-    <div class="space-y-8 text-sm sm:text-base leading-relaxed text-slate-300">
+    <div class="space-y-8 text-base sm:text-base leading-relaxed text-tinta2">
       
-      <section class="space-y-3">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <span class="text-cyan-400">1.</span> Identidad del Responsable del Tratamiento
+      <section class="space-y-3 legal-s">
+        <h2 class="text-xl sm:text-2xl font-bold text-tinta tracking-tight flex items-center gap-2">
+          <span class="shrink-0 text-cobre">1.</span> Identidad del Responsable del Tratamiento
         </h2>
         <p>
-          <strong>ISAPromoRD</strong> (en adelante, "la Empresa"), con sede operativa en Santo Domingo, Distrito Nacional, República Dominicana, correo electrónico <a href="mailto:soporte@isapromord.com" class="text-cyan-400 underline">soporte@isapromord.com</a> y teléfono oficial de operaciones <a href="tel:+18294554783" class="text-emerald-400 font-mono">+1 (829) 455-4783</a>, es la entidad responsable del tratamiento legítimo, confidencial y seguro de los datos personales suministrados por los usuarios en nuestro portal web (<a href="https://isapromord.com/" class="text-cyan-400">isapromord.github.io/isapromord.com</a>).
+          <strong>ISAPromoRD</strong> (en adelante, "la Empresa"), con sede operativa en Santo Domingo, Distrito Nacional, República Dominicana, correo electrónico <a href="mailto:soporte@isapromord.com" class="text-cobre underline">soporte@isapromord.com</a> y teléfono oficial de operaciones <a href="tel:+18294554783" class="text-cobre">+1 (829) 455-4783</a>, es la entidad responsable del tratamiento legítimo, confidencial y seguro de los datos personales suministrados por los usuarios en nuestro portal web (<a href="https://isapromord.com/" class="text-cobre">isapromord.com</a>).
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <span class="text-cyan-400">2.</span> Datos que Recopilamos y Finalidad
+      <section class="space-y-3 legal-s">
+        <h2 class="text-xl sm:text-2xl font-bold text-tinta tracking-tight flex items-center gap-2">
+          <span class="shrink-0 text-cobre">2.</span> Datos que Recopilamos y Finalidad
         </h2>
         <p>
           Recopilamos exclusivamente los datos necesarios para brindar servicios profesionales de ingeniería de software, desarrollo web y auditorías de posicionamiento en Google Maps:
         </p>
-        <ul class="list-disc pl-6 space-y-2 text-slate-400">
+        <ul class="list-disc pl-6 space-y-2 text-tinta2">
           <li><strong>Datos de Contacto Directo:</strong> Nombre de la empresa o persona de contacto, número de WhatsApp, dirección web o ficha de negocio y correo electrónico, suministrados voluntariamente al solicitar video-auditorías o cotizaciones a la carta.</li>
           <li><strong>Telemetría de Rendimiento:</strong> Datos anónimos de navegación técnica (latencia de red, tiempo de carga, resolución DNS DoH y navegador) utilizados exclusivamente para emitir diagnósticos en vivo de velocidad y salud web.</li>
         </ul>
@@ -83,42 +76,42 @@
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <span class="text-cyan-400">3.</span> Principio de Cero Venta de Datos y Confidencialidad
+      <section class="space-y-3 legal-s">
+        <h2 class="text-xl sm:text-2xl font-bold text-tinta tracking-tight flex items-center gap-2">
+          <span class="shrink-0 text-cobre">3.</span> Principio de Cero Venta de Datos y Confidencialidad
         </h2>
         <p>
           ISAPromoRD <strong>no comercializa, vende, alquila ni cede bajo ninguna circunstancia</strong> bases de datos, números de teléfono o información comercial de sus prospectos o clientes a terceros con fines publicitarios o de spam.
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <span class="text-cyan-400">4.</span> Infraestructura Segura y Almacenamiento
+      <section class="space-y-3 legal-s">
+        <h2 class="text-xl sm:text-2xl font-bold text-tinta tracking-tight flex items-center gap-2">
+          <span class="shrink-0 text-cobre">4.</span> Infraestructura Segura y Almacenamiento
         </h2>
         <p>
           Los datos transaccionales y de cotización se procesan mediante protocolos cifrados con certificados SSL/TLS modernos, autenticación de extremo a extremo e infraestructura Anycast en la nube con proveedores que cumplen con los estándares de seguridad SOC2 Type II e ISO 27001 (Supabase PostgreSQL, GitHub Pages y Cloudflare CDN).
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <span class="text-cyan-400">5.</span> Derechos del Titular (ARCO)
+      <section class="space-y-3 legal-s">
+        <h2 class="text-xl sm:text-2xl font-bold text-tinta tracking-tight flex items-center gap-2">
+          <span class="shrink-0 text-cobre">5.</span> Derechos del Titular (ARCO)
         </h2>
         <p>
-          Conforme a la Ley No. 172-13 de la República Dominicana, todo titular de datos tiene derecho en cualquier momento a ejercer sus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong> sobre sus datos personales. Para solicitar la eliminación o actualización definitiva de sus datos de nuestro directorio, puede escribir a <a href="mailto:soporte@isapromord.com" class="text-cyan-400 underline">soporte@isapromord.com</a> o enviar un mensaje directo a nuestro canal oficial de WhatsApp.
+          Conforme a la Ley No. 172-13 de la República Dominicana, todo titular de datos tiene derecho en cualquier momento a ejercer sus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong> sobre sus datos personales. Para solicitar la eliminación o actualización definitiva de sus datos de nuestro directorio, puede escribir a <a href="mailto:soporte@isapromord.com" class="text-cobre underline">soporte@isapromord.com</a> o enviar un mensaje directo a nuestro canal oficial de WhatsApp.
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <span class="text-cyan-400">6.</span> Uso de Cookies y Tecnologías Similares
+      <section class="space-y-3 legal-s">
+        <h2 class="text-xl sm:text-2xl font-bold text-tinta tracking-tight flex items-center gap-2">
+          <span class="shrink-0 text-cobre">6.</span> Uso de Cookies y Tecnologías Similares
         </h2>
         <p>
           Utilizamos almacenamiento local del navegador (<code>localStorage</code>) para recordar preferencias de navegación. No utilizamos cookies para crear perfiles publicitarios.
         </p>
         <p>
-          <strong>Google Analytics:</strong> en las páginas públicas usamos Google Tag Manager y Google Analytics, que guardan cookies de medición para saber cuántas personas nos visitan, desde qué ciudad aproximada y sitio llegan, qué páginas ven y si pulsan WhatsApp, teléfono, correo o un formulario. No enviamos a Google tu nombre, teléfono ni lo que escribes. No se usa en propuestas, contratos ni recibos. Puedes evitarlo bloqueando las cookies o con el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">complemento de inhabilitación de Google</a>. Más información en <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">cómo usa Google estos datos</a>.
+          <strong>Google Analytics:</strong> en las páginas públicas usamos Google Tag Manager y Google Analytics, que guardan cookies de medición para saber cuántas personas nos visitan, desde qué ciudad aproximada y sitio llegan, qué páginas ven y si pulsan WhatsApp, teléfono, correo o un formulario. No enviamos a Google tu nombre, teléfono ni lo que escribes. No se usa en propuestas, contratos ni recibos. Puedes evitarlo bloqueando las cookies o con el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" target="_blank" rel="noopener noreferrer" class="text-cobre underline">complemento de inhabilitación de Google</a>. Más información en <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer" class="text-cobre underline">cómo usa Google estos datos</a>.
         </p>
         <p>
           <strong>Enlaces de referido:</strong> si llegas a nuestro sitio desde la web de uno de nuestros clientes (un enlace con <code>?ref=</code>), tu navegador recuerda ese referido durante <strong>90 días</strong> para saber qué cliente nos recomendó. En ese momento registramos el identificador del referido, el sitio de origen (sin la página exacta) y los parámetros de campaña del enlace; si luego pulsas un botón de WhatsApp, registramos ese clic. No guardamos tu nombre, teléfono ni datos de tu dispositivo con este registro. Usamos esta información solo para reconocer a nuestros clientes por sus recomendaciones, y se almacena en nuestro proveedor de base de datos (Supabase). Puedes borrarla en cualquier momento eliminando los datos del sitio en tu navegador.
@@ -127,12 +120,17 @@
 
     </div>
 
-  </main>
+  </main></div>
 
   <!-- FOOTER -->
-  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 font-mono">
-    © 2026 ISAPromoRD • Santo Domingo, República Dominicana • Todos los derechos reservados.
-  </footer>
+  <footer data-purpose="main-footer" id="contacto"><div class="w"><div><img src="../assets/logo-420.webp" alt="ISAPromoRD" width="420" height="113" style="width:172px" loading="lazy"><p style="margin-top:16px">Páginas web, Google Maps, WhatsApp con IA y CRM para negocios en República Dominicana.</p><div class="redes"><a href="https://www.instagram.com/isapromord/" target="_blank" rel="noopener" aria-label="ISAPromoRD en Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/isapromord" target="_blank" rel="noopener" aria-label="ISAPromoRD en Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.tiktok.com/@isapromord" target="_blank" rel="noopener" aria-label="ISAPromoRD en TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.linkedin.com/company/isapromord/" target="_blank" rel="noopener" aria-label="ISAPromoRD en LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div></div>
+<address><h3>Contacto</h3>Santo Domingo, D.N.<br>República Dominicana<br><a href="tel:+18294554783">+1 (829) 455-4783</a><br><a href="mailto:soporte@isapromord.com">soporte@isapromord.com</a></address>
+<div><h3>Servicios</h3><ul><li><a href="../posicionamiento-google-maps/">Posicionamiento Google Maps</a></li><li><a href="../diseno-web-santo-domingo/">Diseño de páginas web</a></li><li><a href="../automatizacion-whatsapp-ia/">Automatización WhatsApp IA</a></li><li><a href="../crm-a-medida/">CRM a la medida</a></li><li><a href="../guia-diseno-web-google-maps-rd/">Cuánto cuesta una página web</a></li></ul></div>
+<div><h3>Páginas para</h3><ul><li><a href="../paginas-web-inmobiliarias/">Inmobiliarias</a></li><li><a href="../paginas-web-empresas-de-transporte/">Transporte</a></li><li><a href="../paginas-web-granjas-y-veterinarias/">Granjas y veterinarias</a></li><li><a href="../paginas-web-tiendas-online/">Tiendas online</a></li><li><a href="../casos-de-exito/">Casos de éxito</a></li></ul></div>
+<div class="legal"><p>© 2026 ISAPromoRD. Fundado y dirigido por <a href="https://howardluna.com/" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">Howard Luna</a>.</p><nav aria-label="Legal"><a href="../privacidad/">Privacidad</a><a href="../terminos/">Términos</a><a href="../dashboard/" rel="nofollow">Admin</a></nav></div></div></footer>
 
+<script>
+(function(){const b=document.getElementById('ham'),c=document.getElementById('cajon'),s=o=>{c.classList.toggle('hidden',!o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>s(c.classList.contains('hidden')));c.addEventListener('click',e=>{if(e.target.closest('a'))s(false)});document.addEventListener('click',e=>{if(!e.target.closest('header'))s(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')s(false)})})();
+</script>
 </body>
 </html>

@@ -18,10 +18,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://isapromord.com/assets/og-image-v2.jpg">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/css/services.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -126,130 +122,121 @@
   ]
 }
   </script>
-  <style>
-    body { background-color: #0b0f17; color: #e2e8f0; font-family: 'Plus Jakarta Sans', sans-serif; }
-  </style>
   <script src="/medicion.js" defer></script>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/portada.css">
+  <link rel="stylesheet" href="../assets/css/services.css">
 </head>
-<body class="bg-[#0b0f17] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-[#00d2ff] selection:text-black">
-  <header class="border-b border-slate-800/80 bg-[#0f131c]/90 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="../" class="inline-flex items-center gap-2 text-sm font-semibold text-[#00d2ff] hover:text-cyan-300 transition-colors py-2 px-3 rounded-lg hover:bg-slate-800/50">
-        <span aria-hidden="true">&larr;</span> <span>ISAPromoRD</span>
-      </a>
-      <a href="https://wa.me/18294554783?text=Hola%20ISAPromoRD%2C%20quiero%20cotizar%20una%20tienda%20online%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-[#10b981] text-black px-4 py-2 rounded-lg hover:bg-emerald-400 transition-all font-mono">
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg> WhatsApp
-      </a>
-    </div>
-  </header>
+<body>
+  <header data-purpose="site-navigation-header"><div class="w">
+<a class="logo" href="../" aria-label="ISAPromoRD, inicio"><img src="../assets/logo-420.webp" alt="ISAPromoRD" width="420" height="113"></a>
+<nav class="menu" aria-label="Principal"><a href="../#trabajos">Trabajos</a><a href="../#servicios">Servicios</a><a href="../#paquetes">Paquetes</a><a href="../#faq-tecnico">Preguntas</a></nav>
+<div class="acc"><a class="b b1" data-purpose="nav-whatsapp-cta" aria-label="Escríbenos por WhatsApp" href="https://wa.me/18294554783?text=Hola%20ISAPromoRD%2C%20quiero%20cotizar%20una%20tienda%20online%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 20.8l1.3-4.6A9 9 0 1 1 8 19.6z"/><path d="M8.7 8.2c-.6 3 3.9 7.6 7 7l.5-1.9-2.1-1-1 .9c-1.2-.5-2-1.4-2.4-2.4l.9-1-.9-2.1z" fill="currentColor" stroke="none"/></svg><span>Escríbenos</span></a>
+<button class="ham" id="ham" type="button" aria-label="Menú" aria-expanded="false" aria-controls="cajon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+<nav class="cajon hidden" id="cajon" aria-label="Menú"><div class="w" style="display:block;height:auto"><a href="../#trabajos">Trabajos</a><a href="../#servicios">Servicios</a><a href="../#paquetes">Paquetes</a><a href="../#faq-tecnico">Preguntas</a><a href="../casos-de-exito/">Casos de éxito</a><a href="#contacto">Contacto</a></div></nav></header>
 
-  <main class="flex-grow">
-    <section class="pt-10 pb-12 border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-sm text-slate-400 mb-6" aria-label="Ruta"><a href="../" class="hover:text-slate-300">Inicio</a> / <a href="../diseno-web-santo-domingo/" class="hover:text-slate-300">Diseño web</a> / <span class="text-slate-300">Tiendas online</span></nav>
+  <main class="bg-white text-tinta2 w-full flex-grow">
+    <section class="bg-noche text-white pt-10 pb-12 ">
+      <div class="w">
+        <nav class="text-base text-claro mb-6" aria-label="Ruta"><a href="../" class="">Inicio</a> / <a href="../diseno-web-santo-domingo/" class="">Diseño web</a> / <span class="text-claro">Tiendas online</span></nav>
         <div class="grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <span class="inline-block text-xs font-mono font-bold text-[#00d2ff] px-2.5 py-1 rounded bg-cyan-950/40 border border-cyan-500/20 mb-4">TIENDAS ONLINE &bull; REPÚBLICA DOMINICANA</span>
+            <span class="inline-block text-base font-bold text-naranja2 mb-4">TIENDAS ONLINE &bull; REPÚBLICA DOMINICANA</span>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">Tiendas online para vender en República Dominicana</h1>
-            <p class="text-lg text-slate-300 leading-relaxed mb-6">Para quien vende por Instagram, por WhatsApp o en un local y quiere una tienda propia. Tu cliente ve los productos con su precio, hace el pedido desde el celular y paga al recibir, si así trabajas.</p>
-            <a href="https://wa.me/18294554783?text=Hola%20ISAPromoRD%2C%20quiero%20cotizar%20una%20tienda%20online%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#10b981] text-black font-extrabold hover:bg-emerald-400 transition-all"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg> Cotizar por WhatsApp</a>
-            <p class="text-sm text-slate-400 mt-4">Desde RD$ 25,000. 50% al iniciar y 50% al entregar.</p>
+            <p class="text-lg text-claro leading-relaxed mb-6">Para quien vende por Instagram, por WhatsApp o en un local y quiere una tienda propia. Tu cliente ve los productos con su precio, hace el pedido desde el celular y paga al recibir, si así trabajas.</p>
+            <a href="https://wa.me/18294554783?text=Hola%20ISAPromoRD%2C%20quiero%20cotizar%20una%20tienda%20online%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-naranja text-noche transition-all min-h-[54px] justify-center text-[17px] font-bold text-center"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg> Cotizar por WhatsApp</a>
+            <p class="text-base text-claro mt-4">Desde RD$ 25,000. 50% al iniciar y 50% al entregar.</p>
           </div>
-          <img src="../assets/casos/trendyrd.webp" width="1200" height="750" alt="Página web de TrendyRD" class="w-full h-auto rounded-2xl border border-slate-800 shadow-2xl" fetchpriority="high">
+          <img src="../assets/casos/trendyrd.webp" width="1200" height="750" alt="Página web de TrendyRD" class="w-full h-auto rounded-2xl border border-linea" fetchpriority="high">
         </div>
       </div>
     </section>
 
-    <section class="py-14 border-b border-slate-800 bg-[#0f131c]/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Lo que mira tu cliente antes de comprar</h2>
+    <section class="py-14 bg-white">
+      <div class="w">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mb-6">Lo que mira tu cliente antes de comprar</h2>
         <div class="grid sm:grid-cols-2 gap-4">
-          <div class="p-6 rounded-2xl bg-[#0f131c] border border-slate-800"><h3 class="text-lg font-bold text-white mb-2">El precio y las fotos</h3><p class="text-slate-300 leading-relaxed">Cada producto con sus fotos, su precio y lo que incluye. Así no tienes que responder "precio por DM" todo el día.</p></div>
-          <div class="p-6 rounded-2xl bg-[#0f131c] border border-slate-800"><h3 class="text-lg font-bold text-white mb-2">Cómo paga</h3><p class="text-slate-300 leading-relaxed">Pago contra entrega, transferencia o tarjeta. Se dice claro en cada producto, porque mucha gente no compra si no lo sabe.</p></div>
-          <div class="p-6 rounded-2xl bg-[#0f131c] border border-slate-800"><h3 class="text-lg font-bold text-white mb-2">Cuándo y dónde le llega</h3><p class="text-slate-300 leading-relaxed">Las provincias a las que envías, cuánto tarda y cuánto cuesta el envío.</p></div>
-          <div class="p-6 rounded-2xl bg-[#0f131c] border border-slate-800"><h3 class="text-lg font-bold text-white mb-2">A quién reclamarle</h3><p class="text-slate-300 leading-relaxed">Tu WhatsApp, tu política de cambios y el nombre de tu negocio. Quien compra por primera vez lo busca.</p></div>
+          <div class="p-6 rounded-2xl bg-white border border-raya"><h3 class="text-lg font-bold text-tinta mb-2">El precio y las fotos</h3><p class="text-tinta2 leading-relaxed">Cada producto con sus fotos, su precio y lo que incluye. Así no tienes que responder "precio por DM" todo el día.</p></div>
+          <div class="p-6 rounded-2xl bg-white border border-raya"><h3 class="text-lg font-bold text-tinta mb-2">Cómo paga</h3><p class="text-tinta2 leading-relaxed">Pago contra entrega, transferencia o tarjeta. Se dice claro en cada producto, porque mucha gente no compra si no lo sabe.</p></div>
+          <div class="p-6 rounded-2xl bg-white border border-raya"><h3 class="text-lg font-bold text-tinta mb-2">Cuándo y dónde le llega</h3><p class="text-tinta2 leading-relaxed">Las provincias a las que envías, cuánto tarda y cuánto cuesta el envío.</p></div>
+          <div class="p-6 rounded-2xl bg-white border border-raya"><h3 class="text-lg font-bold text-tinta mb-2">A quién reclamarle</h3><p class="text-tinta2 leading-relaxed">Tu WhatsApp, tu política de cambios y el nombre de tu negocio. Quien compra por primera vez lo busca.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="py-14 border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Un ejemplo real: TrendyRD</h2>
-        <p class="text-lg text-slate-300 leading-relaxed mb-6 max-w-3xl">Es una tienda de productos para el hogar, la belleza y la tecnología. Vende a todo el país y cobra en efectivo cuando el cliente recibe.</p>
-        <ul class="space-y-3 text-slate-300 mb-6">
-              <li class="flex gap-3"><span class="text-[#10b981] mt-0.5" aria-hidden="true">&#10003;</span><span>Catálogo por categorías, con una página para cada producto.</span></li>
-              <li class="flex gap-3"><span class="text-[#10b981] mt-0.5" aria-hidden="true">&#10003;</span><span>Pedido contra entrega, sin tarjeta.</span></li>
-              <li class="flex gap-3"><span class="text-[#10b981] mt-0.5" aria-hidden="true">&#10003;</span><span>Envío a todo el país explicado desde la portada.</span></li>
-              <li class="flex gap-3"><span class="text-[#10b981] mt-0.5" aria-hidden="true">&#10003;</span><span>Botón de WhatsApp para resolver dudas.</span></li>
+    <section class="py-14 bg-niebla">
+      <div class="w">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mb-3">Un ejemplo real: TrendyRD</h2>
+        <p class="text-lg text-tinta2 leading-relaxed mb-6 max-w-3xl">Es una tienda de productos para el hogar, la belleza y la tecnología. Vende a todo el país y cobra en efectivo cuando el cliente recibe.</p>
+        <ul class="space-y-3 text-tinta2 mb-6">
+              <li class="flex gap-3"><span class="text-cobre mt-0.5" aria-hidden="true">&#10003;</span><span>Catálogo por categorías, con una página para cada producto.</span></li>
+              <li class="flex gap-3"><span class="text-cobre mt-0.5" aria-hidden="true">&#10003;</span><span>Pedido contra entrega, sin tarjeta.</span></li>
+              <li class="flex gap-3"><span class="text-cobre mt-0.5" aria-hidden="true">&#10003;</span><span>Envío a todo el país explicado desde la portada.</span></li>
+              <li class="flex gap-3"><span class="text-cobre mt-0.5" aria-hidden="true">&#10003;</span><span>Botón de WhatsApp para resolver dudas.</span></li>
         </ul>
-        <a href="https://trendyrd.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-[#00d2ff] hover:text-cyan-300 py-2">Ver la tienda &rarr;</a>
+        <a href="https://trendyrd.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-cobre py-2 min-h-[48px]">Ver la tienda&nbsp;&rarr;</a>
       </div>
     </section>
 
-    <section class="py-14 border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Si ya tienes una tienda en Shopify</h2>
+    <section class="py-14 bg-white">
+      <div class="w">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mb-6">Si ya tienes una tienda en Shopify</h2>
         <div class="grid sm:grid-cols-2 gap-6">
-          <a href="https://synkrd.github.io/" target="_blank" rel="noopener" class="group block rounded-2xl overflow-hidden bg-[#0f131c] border border-slate-800 hover:border-cyan-500/40 transition-all">
+          <a href="https://synkrd.github.io/" target="_blank" rel="noopener" class="group block rounded-2xl overflow-hidden bg-white border border-raya transition-all">
             <img src="../assets/casos/synkrd.webp" width="800" height="500" loading="lazy" alt="Página web de SynkRD" class="w-full h-auto">
-            <div class="p-6"><p class="text-sm text-slate-400 mb-2">Plataforma para tiendas</p><h3 class="text-lg font-bold text-white group-hover:text-[#00d2ff] mb-2">SynkRD</h3><p class="text-slate-300 leading-relaxed mb-4">SynkRD es un servicio por suscripción para tiendas en Shopify. Su asistente responde por WhatsApp, confirma cada pedido contra entrega y valida la dirección antes del envío.</p><span class="font-semibold text-[#00d2ff]">Ver la página &rarr;</span></div>
+            <div class="p-6"><p class="text-base text-tinta2 mb-2">Plataforma para tiendas</p><h3 class="text-lg font-bold text-tinta mb-2">SynkRD</h3><p class="text-tinta2 leading-relaxed mb-4">SynkRD es un servicio por suscripción para tiendas en Shopify. Su asistente responde por WhatsApp, confirma cada pedido contra entrega y valida la dirección antes del envío.</p><span class="font-semibold text-cobre">Ver la página &rarr;</span></div>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="py-14 border-b border-slate-800 bg-[#0f131c]/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Cuánto cuesta</h2>
+    <section class="py-14 bg-niebla">
+      <div class="w">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mb-6">Cuánto cuesta</h2>
         <div class="grid sm:grid-cols-2 gap-4 mb-6">
-          <div class="p-6 rounded-2xl bg-[#0f131c] border border-slate-800"><h3 class="text-lg font-bold text-white mb-2">Un producto o pocos productos</h3><p class="text-slate-300 mb-4">Una página que presenta lo que vendes y recibe los pedidos por WhatsApp</p><p class="text-2xl font-extrabold text-[#10b981] mb-2">RD$ 25,000 – 35,000</p><p class="text-sm text-slate-400">Pago único &bull; 7 a 10 días laborables</p></div>
-          <div class="p-6 rounded-2xl bg-[#0f131c] border border-slate-800"><h3 class="text-lg font-bold text-white mb-2">Tienda con catálogo y carrito</h3><p class="text-slate-300 mb-4">Categorías, página por producto y pedidos en línea</p><p class="text-2xl font-extrabold text-[#10b981] mb-2">Se cotiza</p><p class="text-sm text-slate-400">Según la cantidad de productos y la forma de pago</p></div>
+          <div class="p-6 rounded-2xl bg-white border border-raya"><h3 class="text-lg font-bold text-tinta mb-2">Un producto o pocos productos</h3><p class="text-tinta2 mb-4">Una página que presenta lo que vendes y recibe los pedidos por WhatsApp</p><p class="text-2xl font-extrabold text-cobre mb-2">RD$ 25,000 – 35,000</p><p class="text-base text-tinta2">Pago único &bull; 7 a 10 días laborables</p></div>
+          <div class="p-6 rounded-2xl bg-white border border-raya"><h3 class="text-lg font-bold text-tinta mb-2">Tienda con catálogo y carrito</h3><p class="text-tinta2 mb-4">Categorías, página por producto y pedidos en línea</p><p class="text-2xl font-extrabold text-cobre mb-2">Se cotiza</p><p class="text-base text-tinta2">Según la cantidad de productos y la forma de pago</p></div>
         </div>
-        <p class="text-slate-300 leading-relaxed max-w-3xl">Si quieres cobrar con tarjeta, el banco o la pasarela de pago te cobra su propia comisión, aparte del precio de la tienda. Un chatbot de WhatsApp con tu catálogo e inventario cuesta RD$ 15,000. Damos factura con comprobante fiscal (NCF). Mira también <a href="../guia-diseno-web-google-maps-rd/" class="text-[#00d2ff] underline">la guía de precios de páginas web</a>.</p>
+        <p class="text-tinta2 leading-relaxed max-w-3xl">Si quieres cobrar con tarjeta, el banco o la pasarela de pago te cobra su propia comisión, aparte del precio de la tienda. Un chatbot de WhatsApp con tu catálogo e inventario cuesta RD$ 15,000. Damos factura con comprobante fiscal (NCF). Mira también <a href="../guia-diseno-web-google-maps-rd/" class="text-cobre underline">la guía de precios de páginas web</a>.</p>
       </div>
     </section>
 
-    <section class="py-14 border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Preguntas frecuentes</h2>
+    <section class="py-14 bg-white">
+      <div class="w">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mb-6">Preguntas frecuentes</h2>
         <div class="space-y-10 max-w-3xl">
-          <div><h3 class="text-lg font-bold text-white mb-2">¿Necesito cobrar con tarjeta?</h3><p class="text-slate-300 leading-relaxed">No. Puedes empezar con pago contra entrega o transferencia y agregar la tarjeta después, cuando tengas aprobada tu cuenta con un banco o una pasarela de pago.</p></div>
-          <div><h3 class="text-lg font-bold text-white mb-2">Ya vendo por Instagram, ¿para qué una tienda?</h3><p class="text-slate-300 leading-relaxed">Instagram te trae gente, pero el cliente tiene que preguntar precio, tallas y envío. En la tienda lo ve todo y pide solo. Además, Google puede mostrar tus productos a quien los busca.</p></div>
-          <div><h3 class="text-lg font-bold text-white mb-2">¿Puedo cambiar los productos y los precios yo mismo?</h3><p class="text-slate-300 leading-relaxed">Sí, si la tienda incluye un panel para administrarla. Lo definimos en la cotización según cuántos productos tienes y cada cuánto cambian.</p></div>
-          <div><h3 class="text-lg font-bold text-white mb-2">¿Qué necesito para empezar?</h3><p class="text-slate-300 leading-relaxed">Fotos de tus productos, la lista de precios, las zonas a las que envías y cómo cobras hoy. Con eso te decimos qué tipo de tienda te conviene.</p></div>
+          <div><h3 class="text-lg font-bold text-tinta mb-2">¿Necesito cobrar con tarjeta?</h3><p class="text-tinta2 leading-relaxed">No. Puedes empezar con pago contra entrega o transferencia y agregar la tarjeta después, cuando tengas aprobada tu cuenta con un banco o una pasarela de pago.</p></div>
+          <div><h3 class="text-lg font-bold text-tinta mb-2">Ya vendo por Instagram, ¿para qué una tienda?</h3><p class="text-tinta2 leading-relaxed">Instagram te trae gente, pero el cliente tiene que preguntar precio, tallas y envío. En la tienda lo ve todo y pide solo. Además, Google puede mostrar tus productos a quien los busca.</p></div>
+          <div><h3 class="text-lg font-bold text-tinta mb-2">¿Puedo cambiar los productos y los precios yo mismo?</h3><p class="text-tinta2 leading-relaxed">Sí, si la tienda incluye un panel para administrarla. Lo definimos en la cotización según cuántos productos tienes y cada cuánto cambian.</p></div>
+          <div><h3 class="text-lg font-bold text-tinta mb-2">¿Qué necesito para empezar?</h3><p class="text-tinta2 leading-relaxed">Fotos de tus productos, la lista de precios, las zonas a las que envías y cómo cobras hoy. Con eso te decimos qué tipo de tienda te conviene.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-[#161b26] to-[#0f131c] border border-cyan-500/20 mb-10">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">¿Qué quieres vender en línea?</h2>
-          <p class="text-slate-300 mb-8">Cuéntanos qué haces y te decimos qué página te conviene y cuánto cuesta.</p>
-          <a href="https://wa.me/18294554783?text=Hola%20ISAPromoRD%2C%20quiero%20cotizar%20una%20tienda%20online%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#10b981] text-black font-extrabold hover:bg-emerald-400 transition-all"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg> Escribir por WhatsApp</a>
+    <section class="py-16 bg-niebla">
+      <div class="w">
+        <div class="text-center p-8 sm:p-12 rounded-3xl border border-raya mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-tinta mb-4">¿Qué quieres vender en línea?</h2>
+          <p class="text-tinta2 mb-8">Cuéntanos qué haces y te decimos qué página te conviene y cuánto cuesta.</p>
+          <a href="https://wa.me/18294554783?text=Hola%20ISAPromoRD%2C%20quiero%20cotizar%20una%20tienda%20online%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-naranja text-noche transition-all min-h-[54px] justify-center text-[17px] font-bold text-center"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg> Escribir por WhatsApp</a>
         </div>
-        <h2 class="text-xl font-extrabold text-white mb-5">También trabajamos con</h2>
+        <h2 class="text-xl font-extrabold text-tinta mb-5">También trabajamos con</h2>
         <div class="grid sm:grid-cols-3 gap-4">
-          <a href="../paginas-web-inmobiliarias/" class="group p-5 rounded-xl bg-[#0f131c] border border-slate-800 hover:border-cyan-500/40 transition-all"><h3 class="font-bold text-white group-hover:text-[#00d2ff]">Páginas web para inmobiliarias y proyectos en preventa</h3></a>
-          <a href="../paginas-web-empresas-de-transporte/" class="group p-5 rounded-xl bg-[#0f131c] border border-slate-800 hover:border-cyan-500/40 transition-all"><h3 class="font-bold text-white group-hover:text-[#00d2ff]">Páginas web para empresas de transporte y carga</h3></a>
-          <a href="../paginas-web-granjas-y-veterinarias/" class="group p-5 rounded-xl bg-[#0f131c] border border-slate-800 hover:border-cyan-500/40 transition-all"><h3 class="font-bold text-white group-hover:text-[#00d2ff]">Páginas web para granjas, veterinarias y agropecuarias</h3></a>
+          <a href="../paginas-web-inmobiliarias/" class="group p-5 rounded-xl bg-white border border-raya transition-all"><h3 class="font-bold text-tinta">Páginas web para inmobiliarias y proyectos en preventa</h3></a>
+          <a href="../paginas-web-empresas-de-transporte/" class="group p-5 rounded-xl bg-white border border-raya transition-all"><h3 class="font-bold text-tinta">Páginas web para empresas de transporte y carga</h3></a>
+          <a href="../paginas-web-granjas-y-veterinarias/" class="group p-5 rounded-xl bg-white border border-raya transition-all"><h3 class="font-bold text-tinta">Páginas web para granjas, veterinarias y agropecuarias</h3></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800 bg-[#0f131c] py-8 text-xs text-slate-400 font-mono">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>&copy; 2026 ISAPromoRD &bull; Santo Domingo, República Dominicana</div>
-      <nav class="flex flex-wrap justify-center gap-4">
-        <a href="../" class="hover:text-[#00d2ff] transition-colors">Inicio</a>
-        <a href="../casos-de-exito/" class="hover:text-[#00d2ff] transition-colors">Casos de éxito</a>
-        <a href="../diseno-web-santo-domingo/" class="hover:text-[#00d2ff] transition-colors">Diseño web</a>
-        <a href="../posicionamiento-google-maps/" class="hover:text-[#00d2ff] transition-colors">Google Maps</a>
-        <a href="../automatizacion-whatsapp-ia/" class="hover:text-[#00d2ff] transition-colors">WhatsApp IA</a>
-        <a href="../crm-a-medida/" class="hover:text-[#00d2ff] transition-colors">CRM</a>
-      </nav>
-    </div>
-  </footer>
+  <footer data-purpose="main-footer" id="contacto"><div class="w"><div><img src="../assets/logo-420.webp" alt="ISAPromoRD" width="420" height="113" style="width:172px" loading="lazy"><p style="margin-top:16px">Páginas web, Google Maps, WhatsApp con IA y CRM para negocios en República Dominicana.</p><div class="redes"><a href="https://www.instagram.com/isapromord/" target="_blank" rel="noopener" aria-label="ISAPromoRD en Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.facebook.com/isapromord" target="_blank" rel="noopener" aria-label="ISAPromoRD en Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.tiktok.com/@isapromord" target="_blank" rel="noopener" aria-label="ISAPromoRD en TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.linkedin.com/company/isapromord/" target="_blank" rel="noopener" aria-label="ISAPromoRD en LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div></div>
+<address><h3>Contacto</h3>Santo Domingo, D.N.<br>República Dominicana<br><a href="tel:+18294554783">+1 (829) 455-4783</a><br><a href="mailto:soporte@isapromord.com">soporte@isapromord.com</a></address>
+<div><h3>Servicios</h3><ul><li><a href="../posicionamiento-google-maps/">Posicionamiento Google Maps</a></li><li><a href="../diseno-web-santo-domingo/">Diseño de páginas web</a></li><li><a href="../automatizacion-whatsapp-ia/">Automatización WhatsApp IA</a></li><li><a href="../crm-a-medida/">CRM a la medida</a></li><li><a href="../guia-diseno-web-google-maps-rd/">Cuánto cuesta una página web</a></li></ul></div>
+<div><h3>Páginas para</h3><ul><li><a href="../paginas-web-inmobiliarias/">Inmobiliarias</a></li><li><a href="../paginas-web-empresas-de-transporte/">Transporte</a></li><li><a href="../paginas-web-granjas-y-veterinarias/">Granjas y veterinarias</a></li><li><a href="../paginas-web-tiendas-online/">Tiendas online</a></li><li><a href="../casos-de-exito/">Casos de éxito</a></li></ul></div>
+<div class="legal"><p>© 2026 ISAPromoRD. Fundado y dirigido por <a href="https://howardluna.com/" target="_blank" rel="noopener" style="display:inline;text-decoration:underline">Howard Luna</a>.</p><nav aria-label="Legal"><a href="../privacidad/">Privacidad</a><a href="../terminos/">Términos</a><a href="../dashboard/" rel="nofollow">Admin</a></nav></div></div></footer>
+<script>
+(function(){const b=document.getElementById('ham'),c=document.getElementById('cajon'),s=o=>{c.classList.toggle('hidden',!o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>s(c.classList.contains('hidden')));c.addEventListener('click',e=>{if(e.target.closest('a'))s(false)});document.addEventListener('click',e=>{if(!e.target.closest('header'))s(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')s(false)})})();
+</script>
 </body>
 </html>

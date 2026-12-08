@@ -1,4 +1,4 @@
-// Shared theme of the four service landing pages
+// Páginas internas: usan los colores y el menú de assets/css/portada.css
 module.exports = {
   content: [
     './diseno-web-santo-domingo/index.html',
@@ -6,25 +6,17 @@ module.exports = {
     './automatizacion-whatsapp-ia/index.html',
     './crm-a-medida/index.html',
     './casos-de-exito/**/*.html',
-    './paginas-web-*/index.html'
+    './paginas-web-*/index.html',
+    './privacidad/index.html',
+    './terminos/index.html'
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        brand: {
-          void: '#0b0f17',
-          card: '#0f131c',
-          elevated: '#161b26',
-          cyan: '#00d2ff',
-          emerald: '#10b981',
-          border: 'rgba(0, 210, 255, 0.12)'
-        }
+        noche: '#0b1322', noche2: '#131e33', linea: '#2b3a57', niebla: '#eef2f8', raya: '#cfd8e6',
+        tinta: '#0f1a2e', tinta2: '#43506a', claro: '#d3dbea', naranja: '#f08a2c', naranja2: '#ffa04a', cobre: '#a64b00'
       },
-      fontFamily: {
-        sans: ['Plus Jakarta Sans', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
-      }
+      fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] }
     }
   }
 };

@@ -183,3 +183,6 @@ section{padding-block:120px}
 @keyframes correr{to{transform:translateY(calc(100cqh - 100%))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinta{animation:none}.b,.mas img{transition:none}}
 @media(max-width:1023px){.tapa{animation-range:entry 65% cover 56%!important}.obra .pant img{animation-range:cover 40% cover 78%!important}}
+footer .w h3{font-weight:800}
+/* Legales */
+.legal-p{overflow-wrap:anywhere}.legal-s{padding-block:0}.legal-p h1{font-size:clamp(32px,5vw,48px)}

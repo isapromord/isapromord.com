@@ -259,6 +259,9 @@
         <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
           La titularidad de los accesos maestros a dominios, bases de datos, credenciales definitivas y repositorio de código fuente se transferirá formalmente a EL CLIENTE <strong>única y exclusivamente una vez haya sido saldado el 100% del valor total acordado</strong>. Hasta ese momento, la propiedad de los desarrollos tecnológicos permanece bajo custodia y reserva de ISAPromoRD.
         </p>
+        <p id="domainRenewalClause" class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+          <strong>Dominio:</strong> Cuando el proyecto incluye una página web, el precio incluye el registro del dominio durante el primer año. A partir del segundo año, la renovación y su costo son responsabilidad de EL CLIENTE. ISAPromoRD no responde por la interrupción del sitio si el dominio no se renueva a tiempo.
+        </p>
       </div>
 
       <!-- CLÁUSULA SEXTA: PROTOCOLOS DE TERCEROS (GOOGLE MAPS, WHATSAPP, PLACA NFC E INSUMOS) -->
@@ -602,8 +605,19 @@
     }
 
     // Renderizar los datos en el documento legal
+    // La cláusula del dominio existe desde el 8 de diciembre de 2026: un contrato firmado antes se muestra como se firmó
+    function hasDomainRenewalClause(c) {
+      if (c.status !== "signed") return true;
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      const m = /(\d{1,2}) de ([a-z]+) de (\d{4})/i.exec(c.signedAt || "");
+      if (!m) return false;
+      return Number(m[3]) * 10000 + (months.indexOf(m[2].toLowerCase()) + 1) * 100 + Number(m[1]) >= 20261208;
+    }
+
     function renderContractView() {
       if (!contract) return;
+
+      document.getElementById("domainRenewalClause").hidden = !hasDomainRenewalClause(contract);
 
       document.title = `Contrato ${contract.contractNumber || 'Oficial'} | ${contract.clientName} - ISAPromoRD`;
       document.getElementById("contractDocNumber").textContent = contract.contractNumber || "CTR-2026-001";

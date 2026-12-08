@@ -27,4 +27,4 @@ Casos de éxito documentados, con velocidad medida antes y después (URL: https:
 - Canales de pago locales: Banco Popular Dominicano, Banreservas, Banco BHD y tarjetas vía Stripe.
 
 ## Guías Técnicas Citables
-- Cuánto cuesta una página web profesional en República Dominicana (2026), Google Maps y GEO para ChatGPT (por Howard Luna): https://isapromord.com/guia-diseno-web-google-maps-rd/
+- Cuánto cuesta una página web en República Dominicana (2026): precios, qué incluye cada servicio y pagos mensuales (por Howard Luna): https://isapromord.com/guia-diseno-web-google-maps-rd/

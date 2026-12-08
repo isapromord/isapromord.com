@@ -25,3 +25,18 @@ ISAPromoRD rechaza los sitios lentos y las plantillas sobrecargadas con WordPres
 2. **Google Maps & Local SEO:** Fichas de Google Business Profile optimizadas, geolocalización ICBM / geo.position, Schema LocalBusiness y reseñas con palabras clave sectoriales.
 3. **Redes Sociales & Mensajería (WhatsApp OpenGraph):** Tarjetas visuales enriquecidas de 1200x630 píxeles que generan confianza inmediata al compartir enlaces en WhatsApp o redes.
 4. **Inteligencia Artificial (GEO):** Resúmenes estructurados para ser citados como fuente recomendada cuando los usuarios pregunten en ChatGPT o Perplexity por los mejores desarrolladores o agencias en RD.
+
+## Páginas del Sitio
+- Diseño web en Santo Domingo: https://isapromord.com/diseno-web-santo-domingo/
+- Google Maps y SEO local: https://isapromord.com/posicionamiento-google-maps/
+- Agentes de WhatsApp con IA: https://isapromord.com/automatizacion-whatsapp-ia/
+- CRM a medida: https://isapromord.com/crm-a-medida/
+- Páginas web para inmobiliarias: https://isapromord.com/paginas-web-inmobiliarias/
+- Páginas web para empresas de transporte: https://isapromord.com/paginas-web-empresas-de-transporte/
+- Páginas web para granjas y veterinarias: https://isapromord.com/paginas-web-granjas-y-veterinarias/
+- Tiendas online: https://isapromord.com/paginas-web-tiendas-online/
+- Casos de éxito con mediciones: https://isapromord.com/casos-de-exito/
+- Cuánto cuesta una página web en República Dominicana: https://isapromord.com/guia-diseno-web-google-maps-rd/
+- Precios y clientes en formato breve para IA: https://isapromord.com/llms.txt
+
+Última actualización: 7 de diciembre de 2026

@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://isapromord.com/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/capra-inicio.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/esperilla-inicio.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/esperilla-laptop.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/esperilla-celular.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/capra-laptop.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/capra-celular.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/momentum-laptop.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/momentum-celular.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/pasion-pecuaria-mini.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/isatranslogic-mini.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/trendyrd-mini.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/granja-tracker-mini.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/mario-almonte-mini.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/trabajos/wise-services-mini.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/diseno-web-santo-domingo/</loc>
@@ -53,53 +67,71 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/pasion-pecuaria.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/torre-la-esperilla.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/isatranslogic.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/la-capra-cigars.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/casos-de-exito/pasion-pecuaria/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/pasion-pecuaria.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/casos-de-exito/torre-la-esperilla/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/torre-la-esperilla.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/casos-de-exito/isatranslogic/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/isatranslogic.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/casos-de-exito/la-capra-cigars/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/la-capra-cigars.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/paginas-web-inmobiliarias/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/torre-la-esperilla.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/momentum-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/mario-almonte.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/howard-luna.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/wise-services.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/paginas-web-empresas-de-transporte/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/isatranslogic.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/paginas-web-granjas-y-veterinarias/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/pasion-pecuaria.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/granja-tracker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://isapromord.com/paginas-web-tiendas-online/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://isapromord.com/assets/casos/trendyrd.webp</image:loc></image:image>
+    <image:image><image:loc>https://isapromord.com/assets/casos/synkrd.webp</image:loc></image:image>
   </url>
 </urlset>

@@ -2,7 +2,7 @@
 
 > **Documento Central de Estrategia, Precios y Hoja de Ruta de Ingeniería**  
 > **Entidad:** ISAPromoRD • Santo Domingo, D.N. ()  
-> **Contacto:** +1 (829) 455-4783 • isapromord@gmail.com  
+> **Contacto:** +1 (829) 629-8989 • isapromord@gmail.com  
 > **Última Actualización:** Octubre 2026  
 
 ---

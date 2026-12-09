@@ -154,7 +154,7 @@ export const DEFAULT_HQ_TASKS = [
     category: "Google Maps",
     guide: {
       summary: "Ficha oficial de la agencia indispensable para aparecer en el mapa y en las búsquedas locales de República Dominicana.",
-      details: "<b>1. Nombre Comercial:</b> ISAPromoRD - Posicionamiento SEO & Diseño Web<br><b>2. Categoría Principal:</b> Agencia de marketing digital (Secundarias: Diseñador de sitios web, Empresa de software)<br><b>3. Ubicación:</b> Santo Domingo, República Dominicana (Área de servicio: Todo el país)<br><b>4. Teléfono:</b> 829-455-4783<br><b>5. Web:</b> https://isapromord.com",
+      details: "<b>1. Nombre Comercial:</b> ISAPromoRD - Posicionamiento SEO & Diseño Web<br><b>2. Categoría Principal:</b> Agencia de marketing digital (Secundarias: Diseñador de sitios web, Empresa de software)<br><b>3. Ubicación:</b> Santo Domingo, República Dominicana (Área de servicio: Todo el país)<br><b>4. Teléfono:</b> 829-629-8989<br><b>5. Web:</b> https://isapromord.com",
       link: "https://google.com/business",
       linkLabel: "Abrir Google Business Profile",
       copyText: "ISAPromoRD es una firma boutique de ingeniería digital y aceleración comercial especializada en posicionamiento orgánico SEO Local en Google Search y conquista del Google Local 3-Pack en Google Maps en Santo Domingo y República Dominicana. Desarrollamos páginas web de ultra-alta velocidad (<0.5s) con arquitectura JAMstack, plataformas CRM a la medida para gestión comercial sin costo por usuario, y agentes de Inteligencia Artificial para atención y ventas 24/7. Ayudamos a empresas inmobiliarias, clínicas, agropecuarias y negocios de servicios a dominar su sector y captar prospectos calificados todos los días.",

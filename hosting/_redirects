@@ -2,3 +2,25 @@
 /propuesta.html /propuesta/ 301
 /dashboard.html /dashboard/ 301
 /favicon.ico /assets/favicon.ico 302
+
+# Direcciones sin barra final: redirección permanente
+/index.html / 301
+/diseno-web-santo-domingo /diseno-web-santo-domingo/ 301
+/posicionamiento-google-maps /posicionamiento-google-maps/ 301
+/automatizacion-whatsapp-ia /automatizacion-whatsapp-ia/ 301
+/crm-a-medida /crm-a-medida/ 301
+/guia-diseno-web-google-maps-rd /guia-diseno-web-google-maps-rd/ 301
+/guia-como-salir-en-google-maps /guia-como-salir-en-google-maps/ 301
+/guia-negocio-no-aparece-en-google-maps /guia-negocio-no-aparece-en-google-maps/ 301
+/guia-agente-whatsapp-ia /guia-agente-whatsapp-ia/ 301
+/privacidad /privacidad/ 301
+/terminos /terminos/ 301
+/casos-de-exito /casos-de-exito/ 301
+/casos-de-exito/pasion-pecuaria /casos-de-exito/pasion-pecuaria/ 301
+/casos-de-exito/torre-la-esperilla /casos-de-exito/torre-la-esperilla/ 301
+/casos-de-exito/isatranslogic /casos-de-exito/isatranslogic/ 301
+/casos-de-exito/la-capra-cigars /casos-de-exito/la-capra-cigars/ 301
+/paginas-web-inmobiliarias /paginas-web-inmobiliarias/ 301
+/paginas-web-empresas-de-transporte /paginas-web-empresas-de-transporte/ 301
+/paginas-web-granjas-y-veterinarias /paginas-web-granjas-y-veterinarias/ 301
+/paginas-web-tiendas-online /paginas-web-tiendas-online/ 301

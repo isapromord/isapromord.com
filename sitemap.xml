@@ -152,4 +152,10 @@
     <image:image><image:loc>https://isapromord.com/assets/casos/trendyrd.webp</image:loc></image:image>
     <image:image><image:loc>https://isapromord.com/assets/casos/synkrd.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://isapromord.com/guia-como-promocionar-mi-negocio/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

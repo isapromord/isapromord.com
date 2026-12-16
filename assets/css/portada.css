@@ -187,3 +187,10 @@ footer .w h3{font-weight:800}
 /* Legales */
 .legal-p{overflow-wrap:anywhere}.legal-s{padding-block:0}.legal-p h1{font-size:clamp(32px,5vw,48px)}
 @media(min-width:900px){.faq2{display:block}.faq2 .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;align-items:start;margin-top:36px}}
+/* Precios de paquetes y cómo trabajamos */
+.pq>p.pre{margin-top:20px;color:var(--tinta);font-size:17px;line-height:1.4}.pq .pre b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}.pq .pre span{display:block;font-weight:700}.pq.c>p.pre{color:#fff}
+.solo{margin-top:28px;font-size:18px}.solo .enl{margin:0}.solo.usd{margin-top:8px;color:var(--tinta2)}
+.pasos{display:grid;gap:34px;margin-top:40px;counter-reset:p}.pasos li{counter-increment:p;border-top:4px solid var(--naranja);padding-top:16px}.pasos li::before{content:counter(p);display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.pasos h3{font-size:22px;margin:8px 0}.pasos p,.pasos small{color:var(--tinta2)}.pasos small{display:block;font-size:16px;line-height:1.4;margin-top:12px}.pasos b{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:10px;background:var(--noche);color:#fff}
+.pasos dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d5dce8;font-size:16px;line-height:1.35}.pasos dt{color:var(--tinta2)}.pasos dd{font-weight:700;white-space:nowrap}
+@media(min-width:700px){.pasos{grid-template-columns:1fr 1fr;gap:40px 36px}}
+@media(min-width:1100px){.pasos{grid-template-columns:1fr 1fr 1.35fr 1fr;gap:28px}}

@@ -1,4 +1,5 @@
 import { responderIA } from './ia.js';
+import { avisarCambios } from './indexnow.js';
 
 // Cloudflare static assets ignore Range requests, which iPhone Safari needs to
 // play video. Only .mp4/.webm and /api/ia-trendyrd reach this code (see run_worker_first in wrangler.jsonc).
@@ -33,7 +34,8 @@ export default {
   },
   // Visita diaria (ver "triggers" en wrangler.jsonc): Supabase gratis pausa los
   // proyectos sin uso. Es una lectura de una propuesta que no existe; no guarda nada.
-  async scheduled(_event, env) {
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(avisarCambios());
     const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/public_get_proposal`, {
       method: 'POST',
       headers: { apikey: env.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },

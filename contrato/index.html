@@ -219,6 +219,7 @@
         </div>
 
         <ul class="list-disc pl-5 text-xs text-slate-700 space-y-2 leading-relaxed">
+          <li id="minMonthsClause" hidden><strong>Permanencia Mínima del Paquete:</strong> La mensualidad tiene una permanencia mínima de <strong id="minMonthsCount">6 meses</strong>, contados desde el primer cobro mensual. Si EL CLIENTE cancela antes, deberá pagar las mensualidades que falten para completar ese plazo. Después, el servicio continúa mes a mes y puede cancelarse con un preaviso de 15 días.</li>
           <li><strong>Condición Previa de Inicio:</strong> El cómputo del plazo de entrega iniciará <em>exclusivamente</em> a partir de la confirmación de recepción y acreditación en cuenta bancaria del <strong>cincuenta por ciento (50%) de anticipo</strong>. Dicho anticipo no es reembolsable, pues se destina a la reserva de servidores, adquisición de licencias y tiempo de ingeniería.</li>
           <li><strong>Saldo Contra Entrega:</strong> El <strong>cincuenta por ciento (50%) restante</strong> deberá ser liquidado por EL CLIENTE al completarse el desarrollo y verificarse la conformidad de los entregables a su satisfacción en el entorno de pruebas o pre-producción.</li>
           <li><strong>Cuentas Bancarias Oficiales:</strong> Banco Popular Dominicano (Cta. Ahorros: 8294554783 a nombre de Howard Isaac Taveras).</li>
@@ -672,6 +673,11 @@
       document.getElementById("finTotalSetup").textContent = `RD$ ${totalSetup.toLocaleString('es-DO')}`;
       document.getElementById("finDepositAmount").textContent = `RD$ ${deposit.toLocaleString('es-DO')}`;
       document.getElementById("finCompletionAmount").textContent = `RD$ ${completion.toLocaleString('es-DO')}`;
+
+      // Solo los contratos de paquete creados desde el 16 dic 2026 traen minMonths
+      const minMonths = Number(contract.minMonths) || 0;
+      document.getElementById("minMonthsClause").hidden = !(minMonths > 0 && totalMonthly > 0);
+      document.getElementById("minMonthsCount").textContent = minMonths === 1 ? "1 mes" : `${minMonths} meses`;
 
       if (totalMonthly > 0) {
         document.getElementById("finMonthlyRow").classList.remove("hidden");

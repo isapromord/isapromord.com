@@ -11,7 +11,7 @@ import {
   FACTORY_BASE_PACKAGES,
   FACTORY_ADDONS,
   saveMasterCatalog,
-  resetMasterCatalog
+  resetMasterCatalog, PACKAGE_MIN_MONTHS
 } from './state.js';
 import { syncVaultToCloud, recordDeletedVaultItem, forgetDeletedVaultItem } from './sync.js';
 import { showToast, escapeHtml } from './ui.js';
@@ -36,6 +36,20 @@ export function getPackageData(pkgKey) {
     price: override.price !== undefined ? override.price : base.price,
     monthlyPrice: override.monthlyPrice !== undefined ? override.monthlyPrice : base.monthlyPrice,
     title: override.title !== undefined ? override.title : base.title
+  };
+}
+
+// El paquete incluye la página de una pantalla. Si el cliente pide la web de varias páginas,
+// paga la diferencia entre las dos (salvo que el precio del paquete se haya escrito a mano).
+function withWebUpgrade(pkg, pkgKey) {
+  const web = currentProposalAddons.find(a => a.id === "web-corporate");
+  const landing = currentProposalAddons.find(a => a.id === "landing-page");
+  if (!web || !landing || !web.checked || landing.checked || !(pkg.includedAddonIds || []).includes("landing-page")) return pkg;
+  const custom = (customPackageOverrides[pkgKey] || {}).price !== undefined;
+  return {
+    ...pkg,
+    price: custom ? pkg.price : (pkg.price || 0) + Math.max(0, web.price - landing.price),
+    deliverables: ["Web con varias páginas (hasta 5 páginas internas) en lugar de una sola pantalla.", ...(pkg.deliverables || [])]
   };
 }
 
@@ -478,6 +492,12 @@ export function toggleProposalAddon(id) {
   const addon = currentProposalAddons.find(a => a.id === id);
   if (addon) {
     addon.checked = !addon.checked;
+    // En un paquete va una sola web: la de una pantalla o la de varias páginas
+    const pkgKey = document.querySelector('input[name="basePkg"]:checked')?.value || "pack-ia";
+    if (addon.checked && pkgKey !== "pack-none" && (id === "web-corporate" || id === "landing-page")) {
+      const other = currentProposalAddons.find(a => a.id === (id === "web-corporate" ? "landing-page" : "web-corporate"));
+      if (other) other.checked = false;
+    }
     renderProposalAddonsList();
     updateProposalTotals();
   }
@@ -512,7 +532,7 @@ export function updateProposalTotals() {
   }
 
   const selectedBaseKey = document.querySelector('input[name="basePkg"]:checked')?.value || "pack-ia";
-  const basePkg = getPackageData(selectedBaseKey);
+  const basePkg = withWebUpgrade(getPackageData(selectedBaseKey), selectedBaseKey);
 
   const elCompAlacarteTotal = document.getElementById("compAlacarteTotal");
   const elCompAlacarteMonthly = document.getElementById("compAlacarteMonthly");
@@ -582,7 +602,7 @@ export function handleGenerateProposal(e) {
   const catEl = document.getElementById("proposalCategory");
   const category = catEl?.value.trim() || "Servicios Comerciales";
   const selectedBaseKey = document.querySelector('input[name="basePkg"]:checked')?.value || "pack-ia";
-  const basePkg = getPackageData(selectedBaseKey);
+  const basePkg = withWebUpgrade(getPackageData(selectedBaseKey), selectedBaseKey);
 
   const selectedServices = currentProposalAddons.filter(a => a.checked).map(a => ({ ...a, isEditing: false }));
 
@@ -638,6 +658,7 @@ export function handleGenerateProposal(e) {
     dateStr: dateFormatted,
     validity: "15 Días Hábiles",
     mode: isComparison ? 'comparison' : 'alacarte',
+    minMonths: isComparison ? PACKAGE_MIN_MONTHS : 0,
     selectedServices: selectedServices,
     alacarteTotals: {
       setup: alacarteSetup,
@@ -696,12 +717,8 @@ export function handleGenerateProposal(e) {
           t: s.type === "monthly" ? "m" : "o"
         });
       } else if (s.id) {
-        const masterItem = PROPOSAL_ADDONS.find(a => a.id === s.id);
-        if (masterItem && masterItem.price !== s.price) {
-          svcTokens.push(`${s.id}:${s.price}`);
-        } else {
-          svcTokens.push(s.id);
-        }
+        // El precio va siempre en el enlace: si el catálogo cambia, la propuesta enviada no
+        svcTokens.push(`${s.id}:${s.price}`);
       }
     });
 
@@ -714,6 +731,11 @@ export function handleGenerateProposal(e) {
 
     if (alacarteSetup > 0) searchParams.set("setup", alacarteSetup);
     if (alacarteMonthly > 0) searchParams.set("monthly", alacarteMonthly);
+    searchParams.set("v", "2");
+    if (isComparison) {
+      searchParams.set("ps", pkgSetup);
+      searchParams.set("pm", pkgMonthly);
+    }
 
     fullUrl = `${origin}${pathname}/propuesta/?${searchParams.toString()}`;
   }

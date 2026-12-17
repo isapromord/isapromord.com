@@ -8,7 +8,7 @@ import { saveClientsToStorage, syncVaultToCloud, recordDeletedVaultItem } from '
 import { showToast, escapeHtml, getBillingStatus, updateKpis, calculateFinancialSummary } from './ui.js';
 
 export const forecastState = {
-  web: 1,       // RD$ 4,500/m (Setup 28,000)
+  web: 1,       // RD$ 4,000/m (Setup 25,000)
   esencial: 2,  // RD$ 8,000/m (Setup 30,000)
   crm: 3,       // RD$ 14,000/m (Setup 48,000)
   ecosistema: 1 // RD$ 20,000/m (Setup 75,000)
@@ -673,7 +673,7 @@ export function adjustForecastPlan(planKey, delta) {
 
 export function updateForecastSimulation() {
   const planPrices = {
-    web: { monthly: 4500, setup: 28000 },
+    web: { monthly: 4000, setup: 25000 },
     esencial: { monthly: 8000, setup: 30000 },
     crm: { monthly: 14000, setup: 48000 },
     ecosistema: { monthly: 20000, setup: 75000 }

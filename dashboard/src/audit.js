@@ -1419,7 +1419,7 @@ export function convertAuditToClientWithPrefill() {
   if (nameInput) nameInput.value = clientName;
   if (catInput) catInput.value = detectedCat;
   if (platInput) platInput.value = platform;
-  if (feeInput) feeInput.value = "RD$ 4,500 / mes";
+  if (feeInput) feeInput.value = "RD$ 4,000 / mes";
   if (statusInput) statusInput.value = "lead";
 
   // 6. Preparar brechas para inyectarlas directamente al guardar

@@ -550,7 +550,7 @@
       <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
         <li><strong>Forma de Pago:</strong> 50% de anticipo al formalizar el inicio del proyecto y 50% contra entrega de la plataforma o al completar el primer mes de servicio.</li>
         <li><strong>Propiedad Total:</strong> Todos los activos creados (perfil de Google Maps, dominio, códigos y base de datos) pertenecen 100% al cliente.</li>
-        <li><strong>Flexibilidad:</strong> En planes mensuales no hay cláusulas de permanencia forzosa. El servicio se renueva mes a mes por resultados auditables.</li>
+        <li id="termMonthly"><strong>Flexibilidad:</strong> En planes mensuales no hay cláusulas de permanencia forzosa. El servicio se renueva mes a mes por resultados auditables.</li>
       </ul>
     </div>
 
@@ -760,7 +760,7 @@
         id: "web-maintenance",
         name: "🛡️ Mantenimiento Web, Hosting Anycast & Soporte WhatsApp",
         description: "Alojamiento Anycast de ultra-velocidad, certificado SSL, monitoreo 24/7, copias de seguridad continuas y bolsa mensual de hasta 3 solicitudes de cambios de contenido (textos, fotos, precios) vía WhatsApp.",
-        price: 4500,
+        price: 4000,
         type: "monthly"
       },
       "google-maps-setup": {
@@ -808,7 +808,7 @@
       "ai-agent-monthly": {
         id: "ai-agent-monthly",
         name: "⚡ Mantenimiento Mensual IA (Tokens & Servidor Dedicado)",
-        description: "Servidor cloud en tiempo real, calibración y actualización de respuestas de la IA y bolsa mensual de mensajes/tokens sin límites para tu negocio.",
+        description: "Servidor cloud en tiempo real, calibración y actualización de respuestas de la IA y hasta 1,000 conversaciones al mes. Si necesitas más, se cotiza el adicional.",
         price: 7000,
         type: "monthly"
       },
@@ -882,7 +882,7 @@
           "Agente de Inteligencia Artificial para Ventas y Citas 24/7 (WhatsApp o Web).",
           "Entrenamiento continuo de la IA con preguntas frecuentes, catálogo y políticas del negocio.",
           "Agendamiento automático de citas o reservas en el calendario del negocio.",
-          "Servidor cloud para la IA, bolsa mensual de mensajes y calibración continua de respuestas."
+          "Servidor cloud para la IA, hasta 1,000 conversaciones al mes y calibración continua de respuestas."
         ],
         includedAddonIds: ["landing-page", "web-maintenance", "google-maps-pack", "google-maps-retainer", "ai-agent", "ai-agent-monthly", "corp-emails"]
       },
@@ -896,7 +896,7 @@
         deliverables: [
           "Solución 360° integral: Web de alta conversión + Google Maps activo con Placa Inteligente.",
           "Correos corporativos oficiales configurados para todo el equipo directivo.",
-          "Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático.",
+          "Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático, hasta 1,000 conversaciones al mes.",
           "CRM personalizado a la medida de los procesos de la empresa sin costos por usuario.",
           "Infraestructura cloud dedicada, base de datos en tiempo real y copias de seguridad diarias.",
           "Mantenimiento web, soporte prioritario por WhatsApp y optimización continua."
@@ -908,7 +908,17 @@
     // ==========================================
     // 2. DATOS POR DEFECTO (CONFIGURACIÓN DEMO / MODELO)
     // ==========================================
+    // Enlaces enviados antes del 16 dic 2026 (no llevan v=2): conservan su precio y su texto
+    const OLD_SERVICE_PRICE = { "web-maintenance": 4500 };
+    const OLD_TEXT = {
+      "hasta 1,000 conversaciones al mes. Si necesitas más, se cotiza el adicional.": "bolsa mensual de mensajes/tokens sin límites para tu negocio.",
+      "Servidor cloud para la IA, hasta 1,000 conversaciones al mes y calibración continua de respuestas.": "Servidor cloud para la IA, bolsa mensual de mensajes y calibración continua de respuestas.",
+      "Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático, hasta 1,000 conversaciones al mes.": "Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático."
+    };
+    const oldText = t => Object.keys(OLD_TEXT).reduce((s, k) => s.split(k).join(OLD_TEXT[k]), t || "");
+
     const DEFAULT_PROPOSAL_DATA = {
+      minMonths: 6,
       clientName: "Tu Negocio / Empresa",
       clientCategory: "Comercio, Servicios o Distribución en República Dominicana",
       dateStr: "Octubre 2026",
@@ -950,7 +960,7 @@
         {
           id: "ai-agent-monthly",
           name: "⚡ Mantenimiento Mensual IA (Tokens & Servidor Dedicado)",
-          description: "Servidor cloud en tiempo real, calibración continua y bolsa mensual de mensajes/tokens sin límites.",
+          description: "Servidor cloud en tiempo real, calibración continua y hasta 1,000 conversaciones al mes.",
           price: 7000,
           type: "monthly",
           checked: true
@@ -1111,7 +1121,20 @@
         } else if (mode === 'alacarte') {
           resolvedPkgId = 'pack-none';
         }
-        const offeredPackage = PACKAGE_CATALOG[resolvedPkgId] || PACKAGE_CATALOG["pack-ia"] || PACKAGE_CATALOG["pack-esencial"];
+        const offeredPackage = { ...(PACKAGE_CATALOG[resolvedPkgId] || PACKAGE_CATALOG["pack-ia"] || PACKAGE_CATALOG["pack-esencial"]) };
+        const isOldLink = Boolean(propId) && !urlParams.get('v');
+        const catalogService = id => {
+          const s = { ...SERVICE_CATALOG[id], checked: true };
+          if (!isOldLink) return s;
+          return { ...s, price: OLD_SERVICE_PRICE[id] !== undefined ? OLD_SERVICE_PRICE[id] : s.price, description: oldText(s.description) };
+        };
+        const linkPrice = key => {
+          const raw = urlParams.get(key);
+          return raw !== null && /^\d+$/.test(raw) ? Number(raw) : null;
+        };
+        if (isOldLink) offeredPackage.deliverables = (offeredPackage.deliverables || []).map(oldText);
+        if (linkPrice('ps') !== null) offeredPackage.price = linkPrice('ps');
+        if (linkPrice('pm') !== null) offeredPackage.monthlyPrice = linkPrice('pm');
         
         const selectedServices = [];
         let alacarteSetup = 0;
@@ -1125,9 +1148,8 @@
             const overridePrice = parts.length > 1 && !isNaN(Number(parts[1])) ? Number(parts[1]) : null;
             if (SERVICE_CATALOG[id]) {
               const svc = { 
-                ...SERVICE_CATALOG[id], 
-                price: overridePrice !== null ? overridePrice : SERVICE_CATALOG[id].price,
-                checked: true 
+                ...catalogService(id),
+                ...(overridePrice !== null ? { price: overridePrice } : {})
               };
               selectedServices.push(svc);
               if (svc.type === "monthly") alacarteMonthly += svc.price;
@@ -1164,7 +1186,7 @@
         if (selectedServices.length === 0 && offeredPackage.includedAddonIds && offeredPackage.includedAddonIds.length > 0) {
           offeredPackage.includedAddonIds.forEach(id => {
             if (SERVICE_CATALOG[id]) {
-              const svc = { ...SERVICE_CATALOG[id], checked: true };
+              const svc = catalogService(id);
               selectedServices.push(svc);
               if (svc.type === "monthly") alacarteMonthly += svc.price;
               else alacarteSetup += svc.price;
@@ -1181,6 +1203,10 @@
         }
         
         const isComparison = (resolvedPkgId !== 'pack-none' && mode !== 'alacarte');
+        const hasService = id => selectedServices.some(s => s.id === id);
+        if (isComparison && !isOldLink && hasService('web-corporate') && !hasService('landing-page')) {
+          offeredPackage.deliverables = ["Web con varias páginas (hasta 5 páginas internas) en lugar de una sola pantalla.", ...(offeredPackage.deliverables || [])];
+        }
         const pkgSetup = isComparison ? offeredPackage.price : alacarteSetup;
         const pkgMonthly = isComparison ? offeredPackage.monthlyPrice : alacarteMonthly;
         const diffSetup = isComparison ? Math.max(0, alacarteSetup - pkgSetup) : 0;
@@ -1197,6 +1223,7 @@
           dateStr: dateFormatted,
           validity: "15 Días Hábiles",
           mode: isComparison ? 'comparison' : 'alacarte',
+          minMonths: isComparison && !isOldLink ? 6 : 0,
           selectedServices: selectedServices,
           alacarteTotals: {
             setup: alacarteSetup,
@@ -1234,6 +1261,10 @@
     // 3. RENDERIZADO VISUAL
     // ==========================================
     function renderProposal() {
+      // Condición de la mensualidad: las propuestas anteriores al 16 dic 2026 conservan la suya
+      const termMonthly = document.getElementById("termMonthly");
+      if (termMonthly && proposal.minMonths > 0) termMonthly.innerHTML = `<strong>Mensualidad:</strong> Los paquetes tienen un mínimo de ${Number(proposal.minMonths)} meses de mensualidad y después continúan mes a mes. Los servicios contratados por separado se renuevan mes a mes, sin permanencia.`;
+
       // Cabeceras y metadatos
       document.getElementById("pageTitle").textContent = `Propuesta para ${proposal.clientName} | ISAPromoRD`;
       document.getElementById("clientNameHeader").textContent = proposal.clientName;
@@ -1626,7 +1657,7 @@ ${delivs}
 
 💰 *Resumen Económico Acordado:*
 • *Inversión Setup:* RD$ ${pkgSetup.toLocaleString('es-DO')}
-• *Mantenimiento Mensual:* RD$ ${pkgMonthly.toLocaleString('es-DO')} / mes
+• *Mantenimiento Mensual:* RD$ ${pkgMonthly.toLocaleString('es-DO')} / mes${proposal.minMonths > 0 ? ` (mínimo ${Number(proposal.minMonths)} meses)` : ''}
 • *Anticipo para Inicio (50% Setup):* RD$ ${advance.toLocaleString('es-DO')}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -1795,6 +1826,7 @@ Deseo formalizar el inicio del proyecto y coordinar los datos de pago/anticipo c
         services: contractServices,
         totalSetup: finalSetup,
         totalMonthly: finalMonthly,
+        minMonths: isComparisonMode && chosenOption === 'package' ? (Number(proposal.minMonths) || 0) : 0,
         depositAmount: finalAdvance,
         completionAmount: finalSetup > 0 ? (finalSetup - finalAdvance) : 0
       };

@@ -17,7 +17,7 @@ export const OFFICIAL_CATALOG_SERVICES = [
     key: "web-fast",
     icon: "🌐",
     name: "Desarrollo de Landing Page Transaccional (<1s)",
-    badge: "Pago Único (RD$ 28,000)",
+    badge: "Pago Único (RD$ 25,000 - 35,000)",
     summary: "Desarrollo en React/Vite con carga ultra-rápida (<0.4s) en 4G RD, diseño responsive y botón WhatsApp transaccional.",
     details: "1. Estructura HTML5 semántica y Tailwind CSS minificado.\n2. Optimización de imágenes en formato WebP/AVIF.\n3. Integración de botón interactivo de WhatsApp con mensaje transaccional pre-llenado.\n4. Certificación de carga <0.8s en PageSpeed."
   },
@@ -25,15 +25,15 @@ export const OFFICIAL_CATALOG_SERVICES = [
     key: "web-corporate",
     icon: "🏛️",
     name: "Web Corporativa Multi-Página (Hasta 5 Subpáginas)",
-    badge: "Pago Único (RD$ 55,000)",
+    badge: "Pago Único (RD$ 45,000)",
     summary: "Estructura completa para empresas con múltiples líneas de servicio, arquitectura Spoke, SEO profundo y Schema JSON-LD.",
     details: "1. Arquitectura de silos Hub & Spoke con hasta 5 páginas internas optimizadas.\n2. Optimización semántica y Schema JSON-LD multi-entidad.\n3. Indexación en motores generativos IA (llms.txt + sitemap.xml).\n4. Entrega en 10 a 14 días laborables con garantía 100/100 Core Web Vitals."
   },
   {
     key: "maps-setup",
     icon: "📍",
-    name: "Optimización Profesional de Google Maps (GBP)",
-    badge: "Pago Único (RD$ 15,000)",
+    name: "Optimización Profesional de Google Maps (GBP) + Placa",
+    badge: "Pago Único (RD$ 8,000)",
     summary: "Reclamación, configuración técnica y optimización completa de ficha Google Business Profile para Pack-3.",
     details: "1. Verificación de propiedad en Google Business Profile.\n2. Categorías primarias y secundarias de alta relevancia local.\n3. Catálogo de productos/servicios y subida de fotos geolocalizadas.\n4. Optimización de horarios y llamada a la acción hacia WhatsApp."
   },
@@ -41,7 +41,7 @@ export const OFFICIAL_CATALOG_SERVICES = [
     key: "maps-monthly",
     icon: "📈",
     name: "Gestión Activa Mensual Google Maps & SEO Local",
-    badge: "Mensual (RD$ 12,000/mes)",
+    badge: "Mensual (RD$ 5,000/mes)",
     summary: "Publicaciones semanales en Google Maps, respuesta profesional a cada reseña con palabras clave locales.",
     details: "1. Redacción y publicación de posts semanales con ofertas y novedades.\n2. Respuesta en <24h a reseñas de clientes con keywords locales de Santo Domingo.\n3. Monitoreo del Local Pack 3 de Google Maps.\n4. Reporte mensual de llamadas y solicitudes de ruta ganadas."
   },
@@ -49,7 +49,7 @@ export const OFFICIAL_CATALOG_SERVICES = [
     key: "ai-whatsapp",
     icon: "🤖",
     name: "Agente IA WhatsApp 24/7 (Citas & Ventas)",
-    badge: "Setup (RD$ 25,000) + Tokens",
+    badge: "Setup (RD$ 20,000) + RD$ 7,000/mes",
     summary: "IA conversacional avanzada que atiende visitantes las 24 horas: resuelve dudas, califica leads y agenda citas.",
     details: "1. Diseño del árbol conversacional y respuestas a preguntas frecuentes.\n2. Conexión de API de WhatsApp oficial con latencia de respuesta <3s.\n3. Agendamiento de citas directo a Google Calendar.\n4. Notificación inmediata a gerencia ante leads calificados."
   },
@@ -89,7 +89,7 @@ export const OFFICIAL_CATALOG_SERVICES = [
     key: "cloud-maintenance",
     icon: "🛡️",
     name: "Mantenimiento Cloud Anycast, SSL & Backups",
-    badge: "Mensual (RD$ 4,500/mes)",
+    badge: "Mensual (RD$ 4,000/mes)",
     summary: "Hosting Anycast, certificado SSL TLS 1.3, copias de seguridad continuas y soporte prioritario.",
     details: "1. Monitoreo activo de Uptime 24/7 y latencia DNS oficial.\n2. Copias de seguridad automáticas de base de datos y archivos en la nube.\n3. Renovación automática de certificados de seguridad SSL.\n4. Soporte técnico prioritario por canal de WhatsApp de la agencia."
   }

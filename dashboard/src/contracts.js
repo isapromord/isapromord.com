@@ -251,7 +251,7 @@ export function openNewContractForClient(clientId) {
     {
       name: "🌐 Landing Page Transaccional de Alta Conversión (<1s)",
       type: "onetime",
-      price: 28000,
+      price: 25000,
       deliverables: [
         "Desarrollo frontend en React 18 + Vite con arquitectura de ultra-velocidad.",
         "Catálogo interactivo con carrito directo a WhatsApp.",
@@ -262,7 +262,7 @@ export function openNewContractForClient(clientId) {
     {
       name: "🛡️ Mantenimiento Web, Hosting Anycast & Soporte Continuo",
       type: "monthly",
-      price: 4500,
+      price: 4000,
       deliverables: [
         "Alojamiento de alta velocidad Anycast CDN 24/7.",
         "Monitoreo continuo de uptime y seguridad preventiva.",
@@ -285,10 +285,10 @@ export function openNewContractForClient(clientId) {
     deliveryDays: "10 a 15 días laborables",
     status: "draft",
     services: defaultServices,
-    totalSetup: 28000,
-    totalMonthly: 4500,
-    depositAmount: 14000,
-    completionAmount: 14000
+    totalSetup: 25000,
+    totalMonthly: 4000,
+    depositAmount: 12500,
+    completionAmount: 12500
   };
 
   openContractEditorModal(null, prefill);
@@ -385,6 +385,8 @@ export function openContractEditorModal(contractId, prefill) {
     const totalMonthlyInput = document.getElementById("contractEditMonthlyFee");
     if (totalMonthlyInput) totalMonthlyInput.value = data.totalMonthly;
   }
+  const minMonthsInput = document.getElementById("contractEditMinMonths");
+  if (minMonthsInput) minMonthsInput.value = data.minMonths || 0;
 
   modal.classList.remove("hidden");
   modal.classList.add("flex");
@@ -565,6 +567,7 @@ export function saveContractFromModal(e) {
     services: services,
     totalSetup: totalSetup,
     totalMonthly: totalMonthly,
+    minMonths: parseInt(document.getElementById("contractEditMinMonths")?.value, 10) || 0,
     depositAmount: depositAmount,
     completionAmount: completionAmount,
     signedAt: existing.signedAt || null,
@@ -710,18 +713,20 @@ export function createContractFromProposal(proposalId, clientId) {
   }
 
   const services = [];
-  let totalSetup = 28000;
-  let totalMonthly = 4500;
+  let totalSetup = 25000;
+  let totalMonthly = 4000;
+  let minMonths = 0;
 
   if (payload) {
     const isCombo = payload.mode === 'comparison' && payload.offeredPackage && payload.offeredPackage.id !== 'pack-none' && payload.offeredPackage.id !== 'pack-custom';
     
     if (isCombo) {
       const pkg = payload.offeredPackage;
+      minMonths = Number(payload.minMonths) || 0;
       services.push({
         name: pkg.title || 'Desarrollo Web & Plataforma',
         type: 'onetime',
-        price: Number(pkg.price || payload.proposalSetup || 28000),
+        price: Number(pkg.price || payload.proposalSetup || 25000),
         deliverables: (pkg.deliverables && pkg.deliverables.length > 0) ? pkg.deliverables : [
           'Desarrollo frontend ultra-rápido en React 18 + Vite (<1s)',
           'Diseño responsive y catálogo optimizado para conversión',
@@ -787,6 +792,7 @@ export function createContractFromProposal(proposalId, clientId) {
     services: services,
     totalSetup: totalSetup,
     totalMonthly: totalMonthly,
+    minMonths: minMonths,
     depositAmount: Math.round(totalSetup * 0.5),
     completionAmount: Math.round(totalSetup * 0.5)
   };

@@ -563,7 +563,7 @@ export function renderClientDrilldown() {
       planName.textContent = `A la Carta / Sin Plan${renewalLabel}`;
       planName.className = "text-xs text-slate-500 font-mono font-medium block";
     } else {
-      const planTitle = client.fee.includes("8,000") ? "Plan Pro Enterprise" : (client.fee.includes("4,500") ? "Plan Retainer Pro" : "Plan Retainer");
+      const planTitle = client.fee.includes("8,000") ? "Plan Pro Enterprise" : ((client.fee.includes("4,500") || client.fee.includes("RD$ 4,000")) ? "Plan Retainer Pro" : "Plan Retainer");
       const renewalLabel = client.renewalDate ? ` • Renueva: ${client.renewalDate}` : "";
       planName.textContent = `${planTitle}${renewalLabel}`;
       planName.className = "text-xs text-cyan-400 font-mono font-semibold block";

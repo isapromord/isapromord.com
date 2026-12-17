@@ -62,6 +62,9 @@ export const SERVICE_PILLARS = [
 // Los clientes viven solo en Supabase (acceso de administrador); este archivo es público.
 export const INITIAL_CLIENTS = [];
 
+// Los paquetes contratados desde el 16 dic 2026 tienen un mínimo de meses de mensualidad
+export const PACKAGE_MIN_MONTHS = 6;
+
 export const PROPOSAL_BASE_PACKAGES = {
   "pack-none": {
     id: "pack-none",
@@ -101,7 +104,7 @@ export const PROPOSAL_BASE_PACKAGES = {
       "Agente de Inteligencia Artificial para Ventas y Citas 24/7 (WhatsApp o Web).",
       "Entrenamiento continuo de la IA con preguntas frecuentes, catálogo y políticas del negocio.",
       "Agendamiento automático de citas o reservas en el calendario del negocio.",
-      "Servidor cloud para la IA, bolsa mensual de mensajes y calibración continua de respuestas."
+      "Servidor cloud para la IA, hasta 1,000 conversaciones al mes y calibración continua de respuestas."
     ],
     includedAddonIds: ["landing-page", "web-maintenance", "google-maps-pack", "google-maps-retainer", "ai-agent", "ai-agent-monthly", "corp-emails"]
   },
@@ -115,7 +118,7 @@ export const PROPOSAL_BASE_PACKAGES = {
     deliverables: [
       "Solución 360° integral: Web de alta conversión + Google Maps activo con Placa Inteligente.",
       "Correos corporativos oficiales configurados para todo el equipo directivo.",
-      "Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático.",
+      "Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático, hasta 1,000 conversaciones al mes.",
       "CRM personalizado a la medida de los procesos de la empresa sin costos por usuario.",
       "Infraestructura cloud dedicada, base de datos en tiempo real y copias de seguridad diarias.",
       "Mantenimiento web, soporte prioritario por WhatsApp y optimización continua."
@@ -200,7 +203,7 @@ export const PROPOSAL_ADDONS = [
   {
     id: "ai-agent-monthly",
     name: "⚡ Mantenimiento Mensual IA (Tokens & Servidor Dedicado)",
-    description: "Servidor cloud en tiempo real, calibración y actualización de respuestas de la IA y bolsa mensual de mensajes/tokens sin límites para tu negocio.",
+    description: "Servidor cloud en tiempo real, calibración y actualización de respuestas de la IA y hasta 1,000 conversaciones al mes. Si necesitas más, se cotiza el adicional.",
     price: 7000,
     type: "monthly",
     checked: false
@@ -247,12 +250,19 @@ function syncVaultLater() {
   import('./sync.js').then(m => m.syncVaultToCloud()).catch(() => {});
 }
 
+// Textos anteriores al 16 dic 2026: un catálogo guardado antes pasa a los nuevos (los precios guardados se respetan)
+const OLD_CATALOG_TEXT = [
+  ["bolsa mensual de mensajes/tokens sin límites para tu negocio.", "hasta 1,000 conversaciones al mes. Si necesitas más, se cotiza el adicional."],
+  ["Servidor cloud para la IA, bolsa mensual de mensajes y calibración continua de respuestas.", "Servidor cloud para la IA, hasta 1,000 conversaciones al mes y calibración continua de respuestas."],
+  ["Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático.", "Agente de Inteligencia Artificial 24/7 para atención y agendamiento automático, hasta 1,000 conversaciones al mes."]
+];
+
 export function loadMasterCatalog() {
   if (typeof localStorage === "undefined") return;
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.MASTER_CATALOG);
     if (!raw) return;
-    const data = JSON.parse(raw);
+    const data = JSON.parse(OLD_CATALOG_TEXT.reduce((t, [o, n]) => t.split(o).join(n), raw));
     if (data.packages) {
       Object.keys(data.packages).forEach(k => {
         if (PROPOSAL_BASE_PACKAGES[k]) {
